@@ -1,0 +1,50 @@
+/* Pantallas de catálogo (administración) */
+
+.catalogo-pagina {
+  min-height: 60vh;
+}
+
+.catalogo-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.catalogo-titulo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.catalogo-tarjeta {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+}
+
+.catalogo-tarjeta thead th {
+  background: #f4f7f6;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #555;
+  white-space: nowrap;
+}
+
+.btn-viajo {
+  background-color: #16a085;
+  border-color: #16a085;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-viajo:hover,
+.btn-viajo:focus {
+  background-color: #12806b;
+  border-color: #12806b;
+  color: #ffffff;
+}

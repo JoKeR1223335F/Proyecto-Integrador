@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Viajo | Categorías de destino', '/css/catalogos.css')}">
+</head>
+
+<body>
+
+  <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+  <!-- Configuración de esta pantalla: la lee /js/catalogos/catalogo.js -->
+  <script>
+    window.CATALOGO = {
+      endpoint: '/api/categorias-destino',
+      idCampo: 'codigo',
+      idManual: true,
+      nombre: 'categoría',
+      campos: [
+        { nombre: 'codigo', etiqueta: 'Código', tipo: 'text', max: 20, requerido: true, soloCrear: true },
+        { nombre: 'descripcion', etiqueta: 'Descripción', tipo: 'text', max: 80, requerido: true }
+      ]
+    };
+  </script>
+
+  <main th:replace="~{fragments/catalogo-crud :: crud('Categorías de destino', 'Administra las categorías con las que se clasifican los destinos.')}"></main>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>

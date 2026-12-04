@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Viajo | Motivos de rechazo', '/css/catalogos.css')}">
+</head>
+
+<body>
+
+  <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+  <!-- Configuración de esta pantalla: la lee /js/catalogos/catalogo.js -->
+  <script>
+    window.CATALOGO = {
+      endpoint: '/api/motivos-rechazo',
+      idCampo: 'idMotivo',
+      idManual: false,
+      nombre: 'motivo',
+      campos: [
+        { nombre: 'nombreMotivo', etiqueta: 'Nombre', tipo: 'text', max: 50, requerido: true },
+        { nombre: 'descripcion', etiqueta: 'Descripción', tipo: 'textarea', max: 150, requerido: false },
+        { nombre: 'gravedad', etiqueta: 'Gravedad (1 a 3)', tipo: 'select', requerido: true, numero: true,
+          opciones: [ { valor: 1, texto: '1' }, { valor: 2, texto: '2' }, { valor: 3, texto: '3' } ] }
+      ]
+    };
+  </script>
+
+  <main th:replace="~{fragments/catalogo-crud :: crud('Motivos de rechazo', 'Motivos que se pueden indicar al rechazar un contenido.')}"></main>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>
