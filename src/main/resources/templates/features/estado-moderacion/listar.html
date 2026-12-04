@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Viajo | Estados de moderación', '/css/catalogos.css')}">
+</head>
+
+<body>
+
+  <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+  <!-- Configuración de esta pantalla: la lee /js/catalogos/catalogo.js -->
+  <script>
+    window.CATALOGO = {
+      endpoint: '/api/estados-moderacion',
+      idCampo: 'idEstado',
+      idManual: false,
+      nombre: 'estado de moderación',
+      campos: [
+        { nombre: 'nombreEstado', etiqueta: 'Nombre', tipo: 'text', max: 20, requerido: true },
+        { nombre: 'descripcion', etiqueta: 'Descripción', tipo: 'textarea', max: 150, requerido: false }
+      ]
+    };
+  </script>
+
+  <main th:replace="~{fragments/catalogo-crud :: crud('Estados de moderación', 'Estados por los que pasa un contenido durante la moderación.')}"></main>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>

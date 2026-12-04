@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Viajo | Estados de registro', '/css/catalogos.css')}">
+</head>
+
+<body>
+
+  <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+  <!-- Configuración de esta pantalla: la lee /js/catalogos/catalogo.js -->
+  <script>
+    window.CATALOGO = {
+      endpoint: '/api/estados-registro',
+      idCampo: 'codigo',
+      idManual: true,
+      nombre: 'estado de registro',
+      campos: [
+        { nombre: 'codigo', etiqueta: 'Código', tipo: 'text', max: 30, requerido: true, soloCrear: true },
+        { nombre: 'significado', etiqueta: 'Significado', tipo: 'text', max: 255, requerido: true },
+        { nombre: 'accion', etiqueta: 'Acción', tipo: 'text', max: 255, requerido: true },
+        { nombre: 'esFinal', etiqueta: 'Es estado final', tipo: 'checkbox', requerido: false }
+      ]
+    };
+  </script>
+
+  <main th:replace="~{fragments/catalogo-crud :: crud('Estados de registro', 'Estados de una solicitud de registro y la acción que corresponde.')}"></main>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>
