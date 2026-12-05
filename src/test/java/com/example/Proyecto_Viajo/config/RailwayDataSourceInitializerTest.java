@@ -38,6 +38,19 @@ class RailwayDataSourceInitializerTest {
   }
 
   @Test
+  void convierteLaUriDePostgresqlPuestaEnSpringDatasourceUrl() {
+    contexto.withPropertyValues(
+        "spring.datasource.url=postgresql://postgres:clave-de-prueba@postgres.railway.internal:5432/railway",
+        "DATABASE_URL=postgresql://otro:otra-clave@otro.railway.internal:5432/otra"
+    ).run(aplicacion -> {
+      var conexion = aplicacion.getBean(JdbcConnectionDetails.class);
+      assertThat(conexion.getJdbcUrl()).isEqualTo("jdbc:postgresql://postgres.railway.internal:5432/railway");
+      assertThat(conexion.getUsername()).isEqualTo("postgres");
+      assertThat(conexion.getPassword()).isEqualTo("clave-de-prueba");
+    });
+  }
+
+  @Test
   void indicaQueFaltaVincularLaBaseDeDatos() {
     contexto.run(aplicacion -> assertThat(aplicacion.getStartupFailure())
         .hasMessageContaining("vincula DATABASE_URL"));
@@ -47,7 +60,7 @@ class RailwayDataSourceInitializerTest {
   void evitaMostrarLaContrasenaCuandoLaUrlEsInvalida() {
     contexto.withPropertyValues("DATABASE_URL=postgresql://viajo:clave-temporal%@postgres/viajo")
         .run(aplicacion -> assertThat(aplicacion.getStartupFailure())
-            .hasMessageContaining("DATABASE_URL debe ser una URL de PostgreSQL")
+            .hasMessageContaining("No se pudo interpretar DATABASE_URL")
             .hasMessageContaining("SPRING_DATASOURCE_URL")
             .hasMessageNotContaining("clave-temporal")
             .hasNoCause());
