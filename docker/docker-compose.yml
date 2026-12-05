@@ -37,7 +37,6 @@ services:
     container_name: viajo_app
     build:
       context: ..
-      dockerfile: docker/Dockerfile
 
     restart: unless-stopped
 

@@ -2,6 +2,7 @@
 .gitignore
 
 target/
+.run/
 .idea/
 .vscode/
 
@@ -11,7 +12,7 @@ target/
 .DS_Store
 Thumbs.db
 
-docker/.env
+**/.env
+**/.env.*
 
 HELP.md
-

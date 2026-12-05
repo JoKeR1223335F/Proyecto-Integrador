@@ -1,4 +1,3 @@
-
 # ============================================
 # ETAPA 1: COMPILACIÓN
 # ============================================
@@ -32,7 +31,5 @@ RUN useradd -r -u 10001 spring
 COPY --from=builder /app/target/*.jar app.jar
 
 USER spring
-
-EXPOSE 8080
 
 ENTRYPOINT ["java", "-jar", "app.jar"]

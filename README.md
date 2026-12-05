@@ -1,6 +1,25 @@
-# Guía para levantar el proyecto Spring Boot con Docker Compose y PostgreSQL
+# VIAJO: despliegue en Railway y desarrollo local
 
-Esta guía explica cómo iniciar el contenedor de PostgreSQL, comprobar que la base de datos y sus tablas estén disponibles y ejecutar tu proyecto Spring Boot.
+VIAJO es una aplicación Spring Boot con PostgreSQL. Puedes desplegarla en Railway o ejecutarla localmente con Docker Compose.
+
+## Desplegar en Railway
+
+1. Publica los cambios en GitHub. En Railway, crea un proyecto y añade PostgreSQL con el nombre de servicio `Postgres`. En el mismo entorno, añade un servicio desde el repositorio de GitHub. Mantén la raíz del repositorio y el comando de inicio por defecto: Railway detecta el [`Dockerfile`](Dockerfile) y compila con Java 21.
+2. En **Variables** del servicio de la aplicación, pega estas líneas en **RAW Editor**. Si tu base tiene otro nombre de servicio, reemplaza `Postgres` en las referencias:
+
+   ```dotenv
+   SPRING_PROFILES_ACTIVE=railway
+   SPRING_DATASOURCE_URL=jdbc:postgresql://${{Postgres.PGHOST}}:${{Postgres.PGPORT}}/${{Postgres.PGDATABASE}}
+   SPRING_DATASOURCE_USERNAME=${{Postgres.PGUSER}}
+   SPRING_DATASOURCE_PASSWORD=${{Postgres.PGPASSWORD}}
+   ```
+
+   - Para habilitar la cuenta inicial del panel, añade `VIAJO_ADMIN_PASSWORD` con una contraseña nueva de al menos 16 caracteres y como máximo 72 bytes. La cuenta es `admin@viajo.com`; la variable solo establece su contraseña la primera vez.
+   - Si necesitas subir imágenes, añade `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` y `CLOUDINARY_API_SECRET`.
+3. En **Settings → Deploy**, configura **Healthcheck Path** como `/actuator/health/readiness` y despliega los cambios. La aplicación usa el `PORT` que asigna Railway y Liquibase prepara el esquema al arrancar. La comprobación de disponibilidad incluye la conexión a PostgreSQL.
+4. En **Settings → Networking → Public Networking**, genera el dominio HTTPS de la aplicación. Abre el dominio para ver VIAJO o añade `/admin/login` para acceder al panel.
+
+Puedes verificar el despliegue abriendo `https://<tu-dominio>/actuator/health/readiness`: debe responder `200` con `{"status":"UP"}`.
 
 ## Despliegue automatizado (Linux)
 

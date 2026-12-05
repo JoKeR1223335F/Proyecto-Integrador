@@ -27,3 +27,7 @@ time=2026-12-05T08:00:17.613-05:00 level=INFO source=compact.go:689 msg="write b
 time=2026-12-05T08:00:17.649-05:00 level=INFO source=compact.go:729 msg="write block completed" component=tsdb mint=1796464802609 maxt=1796472000000 ulid=01M934N0ADQKXBZ0AKYSGNJQD7 duration=35.563932ms ooo=false
 time=2026-12-05T08:00:17.649-05:00 level=INFO source=head.go:1802 msg="Head GC started" component=tsdb caller=truncateMemory
 time=2026-12-05T08:00:17.650-05:00 level=INFO source=head.go:1806 msg="Head GC completed" component=tsdb caller=truncateMemory duration=866.356µs
+time=2026-12-05T10:00:17.617-05:00 level=INFO source=compact.go:689 msg="write block started" component=tsdb mint=1796472002609 maxt=1796479200000 ulid=01M93BGQJHSV5JGE7KSTJW4VMS
+time=2026-12-05T10:00:17.667-05:00 level=INFO source=compact.go:729 msg="write block completed" component=tsdb mint=1796472002609 maxt=1796479200000 ulid=01M93BGQJHSV5JGE7KSTJW4VMS duration=49.981563ms ooo=false
+time=2026-12-05T10:00:17.667-05:00 level=INFO source=head.go:1802 msg="Head GC started" component=tsdb caller=truncateMemory
+time=2026-12-05T10:00:17.670-05:00 level=INFO source=head.go:1806 msg="Head GC completed" component=tsdb caller=truncateMemory duration=3.578558ms
