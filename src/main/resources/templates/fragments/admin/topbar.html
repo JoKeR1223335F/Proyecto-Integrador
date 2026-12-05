@@ -1,0 +1,24 @@
+<header th:fragment="topbar(titulo, subtitulo)" class="admin-topbar">
+
+  <button type="button" class="admin-menu-toggle" id="adminMenuToggle" aria-label="Abrir menú">
+    ☰
+  </button>
+
+  <div class="admin-topbar-text">
+    <h1 th:text="${titulo}">Panel de gestión</h1>
+    <p th:text="${subtitulo}">Administra la información del sistema.</p>
+  </div>
+
+  <div class="admin-topbar-actions">
+    <span th:if="${session.administradorNombre != null}" class="admin-topbar-user"
+      th:text="${session.administradorNombre}">Administrador</span>
+    <a th:href="@{/}" class="btn btn-sm btn-outline-secondary" target="_blank" rel="noopener">
+      Ver sitio
+    </a>
+    <form th:action="@{/admin/logout}" method="post" class="d-inline-flex">
+      <button type="submit" class="btn btn-sm btn-outline-danger">Salir</button>
+    </form>
+    <a th:href="@{/admin}" class="admin-avatar" title="Panel de administración">A</a>
+  </div>
+
+</header>

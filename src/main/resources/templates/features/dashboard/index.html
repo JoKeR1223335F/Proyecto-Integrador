@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/admin/head :: head('Panel general · VIAJO')}"></head>
+
+<body class="admin-body" data-admin-page="dashboard">
+
+  <div class="admin-shell">
+
+    <aside th:replace="~{fragments/admin/sidebar :: sidebar('dashboard')}"></aside>
+
+    <div class="admin-main">
+
+      <header th:replace="~{fragments/admin/topbar :: topbar('Panel general', 'Resumen de la actividad y acceso rápido a los módulos del sistema.')}"></header>
+
+      <main class="admin-content">
+
+        <div id="adminAlerta" class="alert admin-alert d-none" role="alert"></div>
+
+        <div class="admin-dynamic-intro mb-4">
+          <div class="admin-dynamic-intro-icon">✦</div>
+          <div>
+            <h3>Formulario dinámico de registro</h3>
+            <p>
+              Los campos y reglas de validación provienen de las tablas
+              <strong>campo_formulario</strong> y <strong>regla_validacion</strong>.
+              Pruébalo y crea una solicitud de registro real desde la interfaz.
+            </p>
+            <a th:href="@{/admin/formulario-dinamico}" class="btn btn-viajo btn-sm mt-2">
+              Abrir formulario dinámico
+            </a>
+          </div>
+        </div>
+
+        <section class="admin-stats" aria-label="Indicadores generales">
+          <article class="admin-stat">
+            <span class="admin-stat-icon">⌖</span>
+            <p class="admin-stat-value" id="statDestinos">—</p>
+            <p class="admin-stat-label">Destinos registrados</p>
+          </article>
+          <article class="admin-stat">
+            <span class="admin-stat-icon">✎</span>
+            <p class="admin-stat-value" id="statPublicaciones">—</p>
+            <p class="admin-stat-label">Publicaciones</p>
+          </article>
+          <article class="admin-stat">
+            <span class="admin-stat-icon">☰</span>
+            <p class="admin-stat-value" id="statComentarios">—</p>
+            <p class="admin-stat-label">Comentarios</p>
+          </article>
+          <article class="admin-stat">
+            <span class="admin-stat-icon">◍</span>
+            <p class="admin-stat-value" id="statUsuarios">—</p>
+            <p class="admin-stat-label">Usuarios</p>
+          </article>
+          <article class="admin-stat">
+            <span class="admin-stat-icon">☺</span>
+            <p class="admin-stat-value" id="statVisitantes">—</p>
+            <p class="admin-stat-label">Visitantes</p>
+          </article>
+          <article class="admin-stat">
+            <span class="admin-stat-icon">▣</span>
+            <p class="admin-stat-value" id="statSolicitudes">—</p>
+            <p class="admin-stat-label">Solicitudes de registro</p>
+          </article>
+          <article class="admin-stat">
+            <span class="admin-stat-icon">⇄</span>
+            <p class="admin-stat-value" id="statOperaciones">—</p>
+            <p class="admin-stat-label">Operaciones pendientes</p>
+          </article>
+          <article class="admin-stat">
+            <span class="admin-stat-icon">✉</span>
+            <p class="admin-stat-value" id="statNotificaciones">—</p>
+            <p class="admin-stat-label">Notificaciones</p>
+          </article>
+        </section>
+
+        <div class="admin-page-heading mt-4">
+          <div>
+            <h2>Módulos de gestión</h2>
+            <p>Accede a los catálogos, personas, destinos, contenido y procesos del sistema.</p>
+          </div>
+        </div>
+
+        <section class="admin-modules">
+          <a th:href="@{/admin/destinos}" class="admin-module">
+            <span class="admin-module-icon">⌖</span>
+            <h3>Destinos</h3>
+            <p>Registra lugares turísticos, su ubicación y estado de publicación.</p>
+          </a>
+          <a th:href="@{/admin/destino-imagenes}" class="admin-module">
+            <span class="admin-module-icon">▧</span>
+            <h3>Imágenes</h3>
+            <p>Administra la galería fotográfica de cada destino en Cloudinary.</p>
+          </a>
+          <a th:href="@{/admin/solicitudes-operacion}" class="admin-module">
+            <span class="admin-module-icon">⇄</span>
+            <h3>Solicitudes de operación</h3>
+            <p>Aprueba o rechaza publicaciones, ediciones y eliminaciones de destinos.</p>
+          </a>
+          <a th:href="@{/admin/publicaciones}" class="admin-module">
+            <span class="admin-module-icon">✎</span>
+            <h3>Contenido</h3>
+            <p>Publicaciones, comentarios, reportes y decisiones de moderación.</p>
+          </a>
+          <a th:href="@{/admin/solicitudes-registro}" class="admin-module">
+            <span class="admin-module-icon">▣</span>
+            <h3>Procesos de registro</h3>
+            <p>Solicitudes, errores de validación, confirmaciones e incidentes técnicos.</p>
+          </a>
+          <a th:href="@{/admin/usuarios}" class="admin-module">
+            <span class="admin-module-icon">◍</span>
+            <h3>Personas</h3>
+            <p>Usuarios, visitantes, administradores y sus preferencias turísticas.</p>
+          </a>
+        </section>
+
+        <section class="admin-dashboard-columns">
+
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h3>Solicitudes de operación pendientes</h3>
+                <p>Destinos que esperan una decisión.</p>
+              </div>
+              <a th:href="@{/admin/solicitudes-operacion}" class="btn btn-sm btn-viajo-outline">Ver todas</a>
+            </div>
+            <div class="admin-card-body">
+              <ul class="admin-mini-list" id="listaOperaciones">
+                <li><span>Cargando...</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h3>Últimos destinos</h3>
+                <p>Registros más recientes.</p>
+              </div>
+              <a th:href="@{/admin/destinos}" class="btn btn-sm btn-viajo-outline">Ver todos</a>
+            </div>
+            <div class="admin-card-body">
+              <ul class="admin-mini-list" id="listaDestinos">
+                <li><span>Cargando...</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h3>Últimas publicaciones</h3>
+                <p>Contenido creado por los visitantes.</p>
+              </div>
+              <a th:href="@{/admin/publicaciones}" class="btn btn-sm btn-viajo-outline">Ver todas</a>
+            </div>
+            <div class="admin-card-body">
+              <ul class="admin-mini-list" id="listaPublicaciones">
+                <li><span>Cargando...</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h3>Bitácora reciente</h3>
+                <p>Últimos eventos del proceso de registro.</p>
+              </div>
+              <a th:href="@{/admin/bitacora-procesos}" class="btn btn-sm btn-viajo-outline">Ver bitácora</a>
+            </div>
+            <div class="admin-card-body">
+              <ul class="admin-mini-list" id="listaBitacora">
+                <li><span>Cargando...</span></li>
+              </ul>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+
+      <footer th:replace="~{fragments/admin/footer :: footer}"></footer>
+
+    </div>
+
+  </div>
+
+  <script th:src="@{/js/admin/admin-common.js}"></script>
+  <script th:src="@{/js/admin/admin-dashboard.js}"></script>
+  <script th:src="@{/js/admin/admin-layout.js}"></script>
+
+</body>
+
+</html>

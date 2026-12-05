@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/admin/head :: head('Nueva solicitud de operación · Panel VIAJO')}"></head>
+
+<body class="admin-body" data-admin-page="solicitud-operacion-formulario">
+
+  <div class="admin-shell">
+
+    <aside th:replace="~{fragments/admin/sidebar :: sidebar('solicitudes-operacion')}"></aside>
+
+    <div class="admin-main">
+
+      <header th:replace="~{fragments/admin/topbar :: topbar('Nueva solicitud de operación', 'Registra una solicitud para publicar, editar o eliminar un destino.')}"></header>
+
+      <main class="admin-content">
+
+        <div id="adminAlerta" class="alert admin-alert d-none" role="alert"></div>
+
+        <section class="admin-card admin-form-card">
+
+          <div class="admin-card-header">
+            <div>
+              <h3>Datos de la solicitud</h3>
+              <p>La solicitud quedará en estado pendiente hasta que un administrador la resuelva.</p>
+            </div>
+          </div>
+
+          <form id="solicitudForm" class="admin-form" novalidate>
+
+            <div class="admin-form-grid">
+
+              <div class="admin-field admin-field-wide">
+                <label for="solicitudDestino">Destino <span class="required">*</span></label>
+                <select id="solicitudDestino" name="idDestino" required>
+                  <option value="">Cargando destinos...</option>
+                </select>
+                <div class="admin-help">Destino sobre el que se realizará la operación.</div>
+              </div>
+
+              <div class="admin-field">
+                <label for="solicitudTipo">Tipo de operación <span class="required">*</span></label>
+                <select id="solicitudTipo" name="tipoOperacion" required>
+                  <option value="PUBLICAR">Publicar destino</option>
+                  <option value="EDITAR">Editar destino</option>
+                  <option value="ELIMINAR">Eliminar destino</option>
+                </select>
+              </div>
+
+              <div class="admin-field admin-field-wide">
+                <label for="solicitudMotivo">Motivo <span class="required">*</span></label>
+                <textarea id="solicitudMotivo" name="motivo" rows="5" maxlength="2000" required
+                  placeholder="Explica por qué se solicita esta operación"></textarea>
+              </div>
+
+            </div>
+
+            <div class="admin-form-actions">
+              <a th:href="@{/admin/solicitudes-operacion}" class="btn btn-outline-secondary">Cancelar</a>
+              <button type="submit" id="solicitudGuardar" class="btn btn-viajo">Crear solicitud</button>
+            </div>
+
+          </form>
+
+        </section>
+
+      </main>
+
+      <footer th:replace="~{fragments/admin/footer :: footer}"></footer>
+
+    </div>
+
+  </div>
+
+  <script th:src="@{/js/admin/admin-common.js}"></script>
+  <script th:src="@{/js/admin/admin-solicitudes-operacion.js}"></script>
+  <script th:src="@{/js/admin/admin-layout.js}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,199 @@
+/* ========================================
+   NAVBAR GLOBAL
+======================================== */
+
+.navbar {
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  position: relative;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #222;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #16a085;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar nav a {
+  color: #444;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.navbar nav a:hover {
+  color: #16a085;
+}
+
+/* Acciones del navbar */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-actions a {
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.nav-actions .login {
+  color: #333;
+}
+
+.nav-actions .login:hover {
+  color: #16a085;
+}
+
+.nav-actions .register {
+  background-color: #16a085;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 25px;
+}
+
+.nav-actions .register:hover {
+  background-color: #13856f;
+}
+
+.nav-actions form {
+  display: inline-flex;
+  margin: 0;
+}
+
+.nav-actions button.register {
+  border: 0;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+/* ========================================
+   FOOTER GLOBAL - VIAJO
+======================================== */
+
+.global-footer {
+  width: 100%;
+  padding: 45px 20px 25px;
+  background: #17212b;
+  color: #ffffff;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+}
+
+/* LOGO */
+
+.global-logo {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.global-logo span {
+  color: #20b486;
+}
+
+.global-logo:hover {
+  color: #20b486;
+}
+
+/* DESCRIPCIÓN */
+
+.global-footer-description {
+  margin: 0;
+  max-width: 500px;
+
+  color: #cbd5df;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* COPYRIGHT */
+
+.global-footer-copyright {
+  width: 100%;
+  max-width: 900px;
+
+  margin: 15px 0 0;
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .global-footer {
+    padding: 35px 18px 20px;
+  }
+
+  .global-logo {
+    font-size: 1.7rem;
+  }
+
+  .global-footer-description {
+    font-size: 0.9rem;
+  }
+
+  .global-footer-copyright {
+    font-size: 0.8rem;
+  }
+
+}
+
+/* ========================================
+   RESPONSIVE GLOBAL
+======================================== */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .navbar nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .nav-actions {
+    justify-content: center;
+  }
+
+}

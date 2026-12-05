@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/admin/head :: head('Detalle del destino · Panel VIAJO')}"></head>
+
+<body class="admin-body" data-admin-entity="destinos">
+
+  <div class="admin-shell">
+
+    <aside th:replace="~{fragments/admin/sidebar :: sidebar('destinos')}"></aside>
+
+    <div class="admin-main">
+
+      <header th:replace="~{fragments/admin/topbar :: topbar('Detalle del destino', 'Información completa del destino y sus imágenes.')}"></header>
+
+      <main th:replace="~{fragments/admin/detalle :: detalle}"></main>
+
+      <footer th:replace="~{fragments/admin/footer :: footer}"></footer>
+
+    </div>
+
+  </div>
+
+  <script th:src="@{/js/admin/admin-common.js}"></script>
+  <script th:src="@{/js/admin/entities.js}"></script>
+  <script th:src="@{/js/admin/admin-detail.js}"></script>
+  <script th:src="@{/js/admin/admin-layout.js}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<main th:fragment="listado" class="admin-content">
+
+  <div id="adminAlerta" class="alert admin-alert d-none" role="alert"></div>
+
+  <section class="admin-card">
+
+    <div class="admin-toolbar">
+
+      <div class="admin-toolbar-left">
+        <div class="admin-search">
+          <input type="search" id="adminBuscar" placeholder="Buscar registros..." autocomplete="off"
+            aria-label="Buscar registros">
+        </div>
+      </div>
+
+      <div class="admin-toolbar-right">
+        <select id="adminFiltro" class="d-none" aria-label="Filtrar registros"></select>
+        <a id="adminNuevo" class="btn btn-viajo" href="#">
+          <span aria-hidden="true">+</span> Nuevo registro
+        </a>
+      </div>
+
+    </div>
+
+    <div class="table-responsive">
+      <table class="table admin-table align-middle mb-0">
+        <thead>
+          <tr id="adminThead"></tr>
+        </thead>
+        <tbody id="adminTbody">
+          <tr>
+            <td colspan="99" class="text-center py-5 text-muted">Cargando registros...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="admin-table-footer">
+      <span id="adminConteo">Cargando...</span>
+      <nav id="adminPaginacion" class="admin-pagination" aria-label="Paginación"></nav>
+    </div>
+
+  </section>
+
+</main>

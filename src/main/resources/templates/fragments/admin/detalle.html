@@ -1,0 +1,22 @@
+<main th:fragment="detalle" class="admin-content">
+
+  <div id="adminAlerta" class="alert admin-alert d-none" role="alert"></div>
+
+  <div class="admin-detail-toolbar">
+    <a id="adminVolver" class="btn btn-outline-secondary" href="#">← Volver</a>
+    <a id="adminEditar" class="btn btn-viajo" href="#">Editar registro</a>
+  </div>
+
+  <section class="admin-card">
+    <div class="admin-card-header">
+      <div>
+        <h3 id="adminDetalleTitulo">Detalle del registro</h3>
+        <p id="adminDetalleSubtitulo">Información completa del registro.</p>
+      </div>
+    </div>
+    <div class="admin-card-body" id="adminDetalleContenido">
+      <p class="text-muted mb-0">Cargando información...</p>
+    </div>
+  </section>
+
+</main>

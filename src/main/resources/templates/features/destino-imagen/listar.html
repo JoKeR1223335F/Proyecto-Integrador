@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/admin/head :: head('Imágenes de destinos · Panel VIAJO')}"></head>
+
+<body class="admin-body" data-admin-page="destino-imagenes">
+
+  <div class="admin-shell">
+
+    <aside th:replace="~{fragments/admin/sidebar :: sidebar('destino-imagenes')}"></aside>
+
+    <div class="admin-main">
+
+      <header th:replace="~{fragments/admin/topbar :: topbar('Imágenes de destinos', 'Gestiona la galería de fotografías de cada destino turístico.')}"></header>
+
+      <main class="admin-content">
+
+        <div id="adminAlerta" class="alert admin-alert d-none" role="alert"></div>
+
+        <div class="admin-page-heading">
+          <div>
+            <h2>Galería de destinos</h2>
+            <p>Selecciona un destino para revisar sus imágenes. Las fotografías se almacenan en Cloudinary.</p>
+          </div>
+          <a th:href="@{/admin/destino-imagenes/formulario}" class="btn btn-viajo">
+            <span aria-hidden="true">+</span> Subir imagen
+          </a>
+        </div>
+
+        <section class="admin-card">
+
+          <div class="admin-toolbar">
+            <div class="admin-toolbar-left">
+              <select id="imagenDestinoSelect" aria-label="Seleccionar destino">
+                <option value="">Cargando destinos...</option>
+              </select>
+            </div>
+            <div class="admin-toolbar-right">
+              <span id="imagenConteo" class="text-muted small">—</span>
+            </div>
+          </div>
+
+          <div id="imagenGaleria" class="admin-gallery">
+            <div class="admin-empty">
+              <p>Cargando imágenes...</p>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+
+      <footer th:replace="~{fragments/admin/footer :: footer}"></footer>
+
+    </div>
+
+  </div>
+
+  <script th:src="@{/js/admin/admin-common.js}"></script>
+  <script th:src="@{/js/admin/admin-images.js}"></script>
+  <script th:src="@{/js/admin/admin-layout.js}"></script>
+
+</body>
+
+</html>
