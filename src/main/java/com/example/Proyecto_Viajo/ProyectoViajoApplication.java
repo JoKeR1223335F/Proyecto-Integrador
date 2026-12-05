@@ -1,5 +1,6 @@
 package com.example.Proyecto_Viajo;
 
+import com.example.Proyecto_Viajo.config.RailwayDataSourceInitializer;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -7,7 +8,12 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class ProyectoViajoApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(ProyectoViajoApplication.class, args);
+		var aplicacion = new SpringApplication(ProyectoViajoApplication.class);
+		if (System.getenv("RAILWAY_DEPLOYMENT_ID") != null) {
+			aplicacion.setAdditionalProfiles("railway");
+		}
+		aplicacion.addInitializers(new RailwayDataSourceInitializer());
+		aplicacion.run(args);
 	}
 
 }
