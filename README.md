@@ -5,13 +5,15 @@ VIAJO es una aplicación Spring Boot con PostgreSQL. Puedes desplegarla en Railw
 ## Desplegar en Railway
 
 1. Publica los cambios en GitHub. En Railway, crea un proyecto y añade PostgreSQL con el nombre de servicio `Postgres`. En el mismo entorno, añade un servicio desde el repositorio de GitHub. Mantén la raíz del repositorio y el comando de inicio por defecto: Railway detecta el [`Dockerfile`](Dockerfile) y compila con Java 21.
-2. En **Variables → RAW Editor** del servicio de la aplicación, añade la referencia privada a PostgreSQL. Si tu base tiene otro nombre de servicio, reemplaza `Postgres`:
+2. En **Variables → RAW Editor** del servicio de la aplicación, configura la conexión JDBC con estas referencias. Si el servicio de base de datos tiene otro nombre, reemplaza `Postgres` en las tres líneas:
 
    ```dotenv
-   DATABASE_URL=${{Postgres.DATABASE_URL}}
+   SPRING_DATASOURCE_URL=jdbc:postgresql://${{Postgres.PGHOST}}:${{Postgres.PGPORT}}/${{Postgres.PGDATABASE}}
+   SPRING_DATASOURCE_USERNAME=${{Postgres.PGUSER}}
+   SPRING_DATASOURCE_PASSWORD=${{Postgres.PGPASSWORD}}
    ```
 
-   El perfil `railway` se activa automáticamente en el despliegue. Si ya tienes una configuración JDBC válida con `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` y `SPRING_DATASOURCE_PASSWORD`, puedes conservarla: tiene prioridad sobre `DATABASE_URL`.
+   El perfil `railway` se activa automáticamente. `SPRING_DATASOURCE_URL` tiene prioridad sobre `DATABASE_URL`; puedes retirar esta última del servicio de la aplicación si usas el bloque anterior.
    - Para habilitar la cuenta inicial del panel, añade `VIAJO_ADMIN_PASSWORD` con una contraseña nueva de al menos 16 caracteres y como máximo 72 bytes. La cuenta es `admin@viajo.com`; la variable solo establece su contraseña la primera vez.
    - Si necesitas subir imágenes, añade `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` y `CLOUDINARY_API_SECRET`.
 3. En **Settings → Deploy**, configura **Healthcheck Path** como `/actuator/health/readiness` y despliega los cambios. La aplicación usa el `PORT` que asigna Railway y Liquibase prepara el esquema al arrancar. La comprobación de disponibilidad incluye la conexión a PostgreSQL.
@@ -19,7 +21,7 @@ VIAJO es una aplicación Spring Boot con PostgreSQL. Puedes desplegarla en Railw
 
 Puedes verificar el despliegue abriendo `https://<tu-dominio>/actuator/health/readiness`: debe responder `200` con `{"status":"UP"}`.
 
-Si los logs muestran `Connection to localhost:5432 refused`, comprueba que el despliegue use el último commit y que la referencia a PostgreSQL esté en **Variables de la aplicación**. Elimina cualquier `SPRING_DATASOURCE_URL` que apunte a `localhost` si vas a usar `DATABASE_URL`, y aplica los cambios para desplegar de nuevo.
+Si los logs muestran `Connection to localhost:5432 refused` o `DATABASE_URL debe ser una URL de PostgreSQL`, aplica las tres variables del paso 2 en **el servicio de la aplicación** y despliega los cambios. La URL JDBC debe apuntar al host privado de PostgreSQL.
 
 ## Despliegue automatizado (Linux)
 

@@ -30,8 +30,10 @@ class RailwayDataSourceInitializerTest {
   }
 
   @Test
-  void respetaLaConfiguracionJdbcExplicita() {
-    contexto.withPropertyValues("spring.datasource.url=jdbc:postgresql://postgres:5432/viajo")
+  void usaLaConfiguracionJdbcExplicitaAunqueDatabaseUrlSeaInvalida() {
+    contexto.withPropertyValues(
+        "spring.datasource.url=jdbc:postgresql://postgres:5432/viajo",
+        "DATABASE_URL=postgresql://postgres:5432/viajo")
         .run(aplicacion -> assertThat(aplicacion).doesNotHaveBean(JdbcConnectionDetails.class));
   }
 
@@ -46,6 +48,7 @@ class RailwayDataSourceInitializerTest {
     contexto.withPropertyValues("DATABASE_URL=postgresql://viajo:clave-temporal%@postgres/viajo")
         .run(aplicacion -> assertThat(aplicacion.getStartupFailure())
             .hasMessageContaining("DATABASE_URL debe ser una URL de PostgreSQL")
+            .hasMessageContaining("SPRING_DATASOURCE_URL")
             .hasMessageNotContaining("clave-temporal")
             .hasNoCause());
   }

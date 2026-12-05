@@ -10,8 +10,12 @@ import org.springframework.web.util.UriUtils;
 
 public class RailwayDataSourceInitializer implements ApplicationContextInitializer<ConfigurableApplicationContext> {
 
+  private static final String CONFIGURACION_JDBC =
+      "En las variables de la aplicación, configura SPRING_DATASOURCE_URL (jdbc:postgresql://servidor:puerto/base), "
+          + "SPRING_DATASOURCE_USERNAME y SPRING_DATASOURCE_PASSWORD con referencias al servicio PostgreSQL.";
   private static final String URL_INVALIDA =
-      "DATABASE_URL debe ser una URL de PostgreSQL con servidor, base de datos, usuario y contraseña.";
+      "DATABASE_URL debe ser una URL de PostgreSQL con servidor, base de datos, usuario y contraseña. "
+          + CONFIGURACION_JDBC;
 
   @Override
   public void initialize(ConfigurableApplicationContext contexto) {
@@ -23,8 +27,7 @@ public class RailwayDataSourceInitializer implements ApplicationContextInitializ
     String enlace = entorno.getProperty("DATABASE_URL");
     if (!StringUtils.hasText(enlace)) {
       throw new IllegalStateException(
-          "En Railway, vincula DATABASE_URL al servicio PostgreSQL o configura SPRING_DATASOURCE_URL, "
-              + "SPRING_DATASOURCE_USERNAME y SPRING_DATASOURCE_PASSWORD.");
+          CONFIGURACION_JDBC + " Como alternativa, vincula DATABASE_URL al servicio PostgreSQL.");
     }
 
     contexto.getBeanFactory().registerSingleton("railwayJdbcConnectionDetails", convertir(enlace));
