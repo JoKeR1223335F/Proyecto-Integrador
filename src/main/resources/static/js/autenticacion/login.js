@@ -44,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
             boton.disabled = true;
             boton.textContent = "Iniciando sesión...";
 
-            const respuesta = await fetch(API_AUTENTICAR, {
+            const respuesta = await window.viajoFetch(API_AUTENTICAR, {
 
                 method: "POST",
 

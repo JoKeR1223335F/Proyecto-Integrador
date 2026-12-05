@@ -3,7 +3,8 @@
 
 <head th:replace="~{fragments/admin/head :: head('Visitantes · Panel VIAJO')}"></head>
 
-<body class="admin-body" data-admin-entity="visitantes">
+<body class="admin-body" data-admin-entity="visitantes"
+  th:attr="data-fecha-maxima-nacimiento=${fechaMaximaNacimiento}, data-usuario-preseleccionado=${usuarioPreseleccionado}">
 
   <div class="admin-shell">
 

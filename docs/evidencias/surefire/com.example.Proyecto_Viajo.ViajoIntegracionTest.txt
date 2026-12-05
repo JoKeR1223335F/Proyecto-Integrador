@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.example.Proyecto_Viajo.ViajoIntegracionTest
+-------------------------------------------------------------------------------
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.771 s -- in com.example.Proyecto_Viajo.ViajoIntegracionTest

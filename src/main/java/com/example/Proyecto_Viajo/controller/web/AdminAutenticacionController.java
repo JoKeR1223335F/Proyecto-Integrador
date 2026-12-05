@@ -2,11 +2,13 @@ package com.example.Proyecto_Viajo.controller.web;
 
 import com.example.Proyecto_Viajo.model.Administrador;
 import com.example.Proyecto_Viajo.service.AdministradorService;
+import com.example.Proyecto_Viajo.service.SesionService;
 
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -24,15 +26,17 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class AdminAutenticacionController {
 
   private final AdministradorService administradorService;
+  private final SesionService sesiones;
 
   public AdminAutenticacionController(
-      AdministradorService administradorService) {
+      AdministradorService administradorService, SesionService sesiones) {
 
     this.administradorService = administradorService;
+    this.sesiones = sesiones;
   }
 
   @GetMapping("/login")
-  public String login(HttpSession session, Model model) {
+  public String login(HttpSession session) {
 
     if (session.getAttribute("administradorId") != null) {
       return "redirect:/admin";
@@ -45,7 +49,7 @@ public class AdminAutenticacionController {
   public String autenticar(
       @RequestParam("correo") String correo,
       @RequestParam("contrasena") String contrasena,
-      HttpSession session,
+      HttpServletRequest request, HttpServletResponse response,
       RedirectAttributes redirect) {
 
     try {
@@ -53,19 +57,15 @@ public class AdminAutenticacionController {
       Administrador administrador = administradorService
           .autenticar(correo, contrasena);
 
-      session.setAttribute(
-          "administradorId",
-          administrador.getIdAdministrador());
-
-      session.setAttribute(
-          "administradorNombre",
-          administrador.getNombreCompleto());
+      sesiones.iniciar(request, response, administrador.getIdAdministrador(),
+          "ADMINISTRADOR", administrador.getNombreCompleto());
 
       return "redirect:/admin";
 
     } catch (IllegalArgumentException e) {
 
-      redirect.addFlashAttribute("error", e.getMessage());
+      sesiones.registrarAcceso("ADMINISTRADOR", false);
+      redirect.addFlashAttribute("error", "Credenciales incorrectas o cuenta no disponible.");
       redirect.addFlashAttribute("correo", correo);
 
       return "redirect:/admin/login";
@@ -73,8 +73,8 @@ public class AdminAutenticacionController {
   }
 
   @PostMapping("/logout")
-  public String logout(HttpSession session) {
-    session.invalidate();
+  public String logout(HttpServletRequest request, HttpServletResponse response) {
+    sesiones.cerrar(request, response);
     return "redirect:/admin/login?logout";
   }
 }

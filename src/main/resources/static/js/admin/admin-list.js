@@ -259,6 +259,14 @@
       td.appendChild(editar);
     }
 
+    if (entidad === "usuarios") {
+      const perfil = document.createElement("a");
+      perfil.className = "btn btn-sm btn-outline-secondary";
+      perfil.href = window.ADMIN_ENTITIES.visitantes.basePath + "/formulario?usuarioId=" + encodeURIComponent(id);
+      perfil.textContent = "Perfil de visitante";
+      td.appendChild(perfil);
+    }
+
     if (config.canDelete !== false) {
       const eliminar = document.createElement("button");
       eliminar.type = "button";

@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    const API_URL = "/api/publicaciones";
+    const API_URL = "/api/publico/publicaciones";
 
     const contenedor = document.getElementById("contenedorPublicaciones");
     const buscador = document.getElementById("buscarPublicacion");
@@ -52,12 +52,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         lista.forEach(publicacion => {
 
-            const autor = publicacion.visitante?.usuario?.nombreUsuario
-                || publicacion.visitante?.nombre
-                || "Viajero";
+            const autor = publicacion.autor || "Viajero";
 
-            const fecha = publicacion.publicadaEn
-                ? new Date(publicacion.publicadaEn).toLocaleDateString("es-PE")
+            const fechaPublicacion = publicacion.publicadaEn || publicacion.creadoEn;
+            const fecha = fechaPublicacion
+                ? new Date(fechaPublicacion).toLocaleDateString("es-PE")
                 : "Fecha no disponible";
 
             const tarjeta = document.createElement("article");
@@ -164,15 +163,12 @@ document.addEventListener("DOMContentLoaded", () => {
             publicacion.contenido || "";
 
         document.getElementById("modalAutor").textContent =
-            "Publicado por: " +
-            (publicacion.visitante?.usuario?.nombreUsuario
-                || publicacion.visitante?.nombre
-                || "Viajero");
+            "Publicado por: " + (publicacion.autor || "Viajero");
 
-        document.getElementById("modalFecha").textContent =
-            publicacion.publicadaEn
-                ? new Date(publicacion.publicadaEn).toLocaleString("es-PE")
-                : "Fecha no disponible";
+        const fechaPublicacion = publicacion.publicadaEn || publicacion.creadoEn;
+        document.getElementById("modalFecha").textContent = fechaPublicacion
+            ? new Date(fechaPublicacion).toLocaleString("es-PE")
+            : "Fecha no disponible";
 
         const modal = bootstrap.Modal.getOrCreateInstance(
             document.getElementById("modalPublicacion")

@@ -1,0 +1,37 @@
+groups:
+  - name: viajo
+    rules:
+      - alert: ViajoSinMetricas
+        expr: up{job="viajo"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Prometheus no puede consultar VIAJO"
+      - alert: ViajoErroresHttp
+        expr: |
+          (sum(rate(http_server_requests_seconds_count{job="viajo",status=~"5.."}[5m]))
+          / clamp_min(sum(rate(http_server_requests_seconds_count{job="viajo"}[5m])), 0.001)) > 0.05
+          and sum(increase(http_server_requests_seconds_count{job="viajo"}[5m])) >= 20
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Más del 5% de las respuestas HTTP son 5xx"
+      - alert: ViajoLatenciaElevada
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le) (rate(http_server_requests_seconds_bucket{job="viajo",uri!~"/actuator/.*"}[5m]))) > 0.75
+          and sum(increase(http_server_requests_seconds_count{job="viajo",uri!~"/actuator/.*"}[5m])) >= 20
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "La latencia p95 de VIAJO supera 750 ms"
+      - alert: ViajoPoolConEspera
+        expr: hikaricp_connections_pending{job="viajo"} > 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Hay solicitudes esperando una conexión PostgreSQL"

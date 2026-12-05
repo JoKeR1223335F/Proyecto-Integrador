@@ -116,14 +116,72 @@
     acciones.appendChild(eliminar);
 
     cuerpo.appendChild(acciones);
+    cuerpo.appendChild(formularioCorreccion(imagen));
     tarjeta.appendChild(cuerpo);
 
     return tarjeta;
   }
 
+  function formularioCorreccion(imagen) {
+    const detalles = document.createElement("details");
+    detalles.className = "mt-2";
+    const titulo = document.createElement("summary");
+    titulo.textContent = "Corregir imagen";
+    const formulario = document.createElement("form");
+    formulario.className = "d-grid gap-2 mt-2";
+    const texto = document.createElement("input");
+    texto.className = "form-control form-control-sm";
+    texto.placeholder = "Texto alternativo";
+    texto.setAttribute("aria-label", "Texto alternativo");
+    texto.maxLength = 250;
+    texto.value = imagen.textoAlternativo || "";
+    const orden = document.createElement("input");
+    orden.className = "form-control form-control-sm";
+    orden.type = "number";
+    orden.min = "0";
+    orden.required = true;
+    orden.value = imagen.orden;
+    orden.setAttribute("aria-label", "Orden");
+    const etiqueta = document.createElement("label");
+    const principal = document.createElement("input");
+    principal.type = "checkbox";
+    principal.checked = imagen.esPrincipal;
+    etiqueta.append(principal, " Usar como portada");
+    const guardar = document.createElement("button");
+    guardar.className = "btn btn-outline-primary btn-sm";
+    guardar.textContent = "Guardar corrección";
+    formulario.append(texto, orden, etiqueta, guardar);
+    formulario.addEventListener("submit", async evento => {
+      evento.preventDefault();
+      guardar.disabled = true;
+      try {
+        await UI.fetchJson("/api/destino-imagenes/" + encodeURIComponent(imagen.idDestinoImagen), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            textoAlternativo: texto.value.trim(),
+            orden: Number(orden.value),
+            esPrincipal: principal.checked
+          })
+        });
+        await cargarGaleria();
+        UI.mostrarMensaje(alerta, "Imagen actualizada.", "success");
+      } catch (error) {
+        mostrarError(error.message);
+      } finally {
+        guardar.disabled = false;
+      }
+    });
+    detalles.append(titulo, formulario);
+    return detalles;
+  }
+
+  let versionGaleria = 0;
+
   async function cargarGaleria() {
     if (!galeria) return;
 
+    const version = ++versionGaleria;
     const idDestino = selector.value;
 
     if (!idDestino) {
@@ -137,6 +195,7 @@
     try {
       UI.ocultarMensaje(alerta);
       const imagenes = await UI.fetchJson("/api/destino-imagenes/destino/" + encodeURIComponent(idDestino));
+      if (version !== versionGaleria) return;
       const lista = Array.isArray(imagenes) ? imagenes : [];
 
       galeria.innerHTML = "";
@@ -155,6 +214,7 @@
         galeria.appendChild(crearTarjeta(imagen));
       });
     } catch (error) {
+      if (version !== versionGaleria) return;
       galeria.innerHTML = "";
       mostrarError("No se pudieron cargar las imágenes: " + error.message);
     }
@@ -210,24 +270,21 @@
 
     archivo.addEventListener("change", function () {
       const seleccionado = archivo.files && archivo.files[0];
+      if (preview.src.startsWith("blob:")) URL.revokeObjectURL(preview.src);
+      preview.classList.add("d-none");
+      preview.removeAttribute("src");
 
-      if (!seleccionado) {
-        preview.classList.add("d-none");
-        preview.removeAttribute("src");
-        return;
-      }
+      if (!seleccionado) return;
 
-      if (!seleccionado.type.startsWith("image/")) {
-        mostrarError("El archivo debe ser una imagen.");
+      if (seleccionado.type && !["image/jpeg", "image/png", "image/gif"].includes(seleccionado.type)) {
+        mostrarError("Selecciona una imagen PNG, JPEG o GIF.");
         archivo.value = "";
-        preview.classList.add("d-none");
         return;
       }
 
       if (seleccionado.size > 5 * 1024 * 1024) {
         mostrarError("La imagen no debe superar los 5 MB.");
         archivo.value = "";
-        preview.classList.add("d-none");
         return;
       }
 

@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: 014-01-retirar-credencial-inicial-conocida
+      author: proyecto_viajo
+      changes:
+        - sql:
+            sql: |
+              UPDATE administrador
+              SET estado = 'INACTIVO', contrasena_hash = 'SIN_CONFIGURAR'
+              WHERE correo = 'admin@viajo.com'
+                AND contrasena_hash = '$2a$10$q1HH6TsAHNtx8dI2vEMRKOcJS0STnwDy7R4lbnRKoW1hv/DD7LhFK';
+      # Una reversión no debe reactivar la credencial histórica.
+      rollback: empty

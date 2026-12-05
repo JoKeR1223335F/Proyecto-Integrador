@@ -31,8 +31,6 @@ public abstract class CrudController<E, ID> {
   public ResponseEntity<?> crear(@RequestBody E entidad) {
 
     if (entidad instanceof com.example.Proyecto_Viajo.model.Rol rol) {
-      System.out.println("nombreRol recibido: " + rol.getNombreRol());
-
       if (rol.getNombreRol() == null || rol.getNombreRol().isBlank()) {
         return ResponseEntity.badRequest()
             .body("El campo nombreRol es obligatorio.");

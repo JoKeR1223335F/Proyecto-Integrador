@@ -33,6 +33,8 @@ build/
 .vscode/
 # Docker
 docker/.env
+.env.local
+.run/
 
 # Compilación
 target/

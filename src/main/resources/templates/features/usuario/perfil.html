@@ -18,6 +18,7 @@
   <main class="container py-5">
 
     <div id="mensaje" class="alert d-none" role="alert"></div>
+    <p th:if="${mensajeVisitante}" th:text="${mensajeVisitante}" class="alert alert-success" role="status"></p>
 
     <!-- ENCABEZADO DEL PERFIL -->
     <section class="perfil-header">
@@ -25,8 +26,8 @@
 
       <div>
         <span class="perfil-tag">MI CUENTA</span>
-        <h1 id="nombreCompleto">Cristofer Andreus Vargas Pena</h1>
-        <p id="nombreUsuario" class="text-muted">@U424d</p>
+        <h1 id="nombreCompleto">Mi perfil</h1>
+        <p id="nombreUsuario" class="text-muted"></p>
       </div>
     </section>
 
@@ -50,32 +51,32 @@
 
             <div>
               <span>Nombres</span>
-              <strong id="nombres">Cristofer Andreus</strong>
+              <strong id="nombres">—</strong>
             </div>
 
             <div>
               <span>Apellidos</span>
-              <strong id="apellidos">Vargas Pena</strong>
+              <strong id="apellidos">—</strong>
             </div>
 
             <div>
               <span>Correo electrónico</span>
-              <strong id="correo">Cristoferavp_123456@Outlook.es</strong>
+              <strong id="correo">—</strong>
             </div>
 
             <div>
               <span>Usuario</span>
-              <strong id="usuario">U424d</strong>
+              <strong id="usuario">—</strong>
             </div>
 
             <div>
               <span>Estado</span>
-              <strong id="estado">Activo</strong>
+              <strong id="estado">—</strong>
             </div>
 
             <div>
               <span>Rol</span>
-              <strong id="rol">VISITANTE</strong>
+              <strong id="rol">—</strong>
             </div>
 
           </div>
@@ -85,28 +86,33 @@
         <!-- INFORMACIÓN DEL VISITANTE -->
         <section class="usuario-card mt-4">
 
-          <h3>Información del visitante</h3>
+          <div class="usuario-card-header">
+            <h3>Mi perfil de visitante</h3>
+            <a id="enlacePerfilVisitante" th:href="@{/usuario/visitante}" class="btn btn-outline-primary">
+              Gestionar perfil de visitante
+            </a>
+          </div>
 
           <div class="perfil-datos">
 
             <div>
               <span>Fecha de nacimiento</span>
-              <strong id="fechaNacimiento">15/05/2000</strong>
+              <strong id="fechaNacimiento">—</strong>
             </div>
 
             <div>
               <span>País de residencia</span>
-              <strong id="paisResidencia">Perú</strong>
+              <strong id="paisResidencia">—</strong>
             </div>
 
             <div>
               <span>Teléfono</span>
-              <strong id="telefono">+51 987 654 321</strong>
+              <strong id="telefono">—</strong>
             </div>
 
             <div>
               <span>Tipo de turismo principal</span>
-              <strong id="tipoTurismo">Turismo de aventura</strong>
+              <strong id="tipoTurismo">—</strong>
             </div>
 
           </div>

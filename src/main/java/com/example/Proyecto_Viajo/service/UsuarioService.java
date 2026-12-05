@@ -8,11 +8,15 @@ import com.example.Proyecto_Viajo.model.Usuario;
 import com.example.Proyecto_Viajo.repository.RolRepository;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import org.springframework.http.HttpStatus;
+
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 
 @Service
 public class UsuarioService {
@@ -48,7 +52,7 @@ public class UsuarioService {
     }
 
     Usuario usuario = usuarioDAO
-        .buscarPorCorreo(correo.trim().toLowerCase())
+        .buscarPorCorreo(correo.trim().toLowerCase(Locale.ROOT))
         .orElseThrow(() -> new IllegalArgumentException(
             "Credenciales incorrectas"));
 
@@ -57,7 +61,7 @@ public class UsuarioService {
           "La cuenta se encuentra inactiva");
     }
 
-    if (!passwordEncoder.matches(
+    if (contrasena.getBytes(StandardCharsets.UTF_8).length > 72 || !passwordEncoder.matches(
         contrasena,
         usuario.getContrasenaHash())) {
 
@@ -91,7 +95,7 @@ public class UsuarioService {
 
     String nombres = request.nombres().trim();
     String apellidos = request.apellidos().trim();
-    String correo = request.correo().trim().toLowerCase();
+    String correo = request.correo().trim().toLowerCase(Locale.ROOT);
     String nombreUsuario = request.usuario().trim();
     String contrasena = request.contrasena();
 
@@ -121,7 +125,7 @@ public class UsuarioService {
     // VALIDAR CONTRASEÑA
 
     if (contrasena.length() < 8 ||
-        contrasena.length() > 72) {
+        contrasena.getBytes(StandardCharsets.UTF_8).length > 72) {
 
       throw new ResponseStatusException(
           HttpStatus.BAD_REQUEST,
@@ -177,5 +181,38 @@ public class UsuarioService {
     return new RegistroResponse(
         guardado.getIdUsuario(),
         "Usuario registrado correctamente");
+  }
+
+  @Transactional
+  public Usuario actualizar(Long id, Usuario cambios) {
+    Usuario usuario = usuarioDAO.buscarPorId(id)
+        .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado."));
+
+    usuario.setNombres(textoObligatorio(cambios.getNombres(), 60, "nombres"));
+    usuario.setApellidos(textoObligatorio(cambios.getApellidos(), 60, "apellidos"));
+    usuario.setUsuario(textoObligatorio(cambios.getUsuario(), 40, "nombre de usuario"));
+    String correo = textoObligatorio(cambios.getCorreo(), 100, "correo")
+        .toLowerCase(Locale.ROOT);
+    if (!correo.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El correo electrónico no es válido.");
+    }
+    usuario.setCorreo(correo);
+
+    var cuenta = SecurityContextHolder.getContext().getAuthentication();
+    if (cuenta.getAuthorities().stream().anyMatch(rol -> rol.getAuthority().equals("ROLE_ADMINISTRADOR"))) {
+      usuario.setRol(cambios.getRol());
+      usuario.setEstado(cambios.getEstado());
+      if (cambios.getContrasenaHash() != null && !cambios.getContrasenaHash().isBlank()) {
+        usuario.setContrasenaHash(cambios.getContrasenaHash());
+      }
+    }
+    return usuario;
+  }
+
+  private String textoObligatorio(String valor, int maximo, String campo) {
+    if (valor == null || valor.isBlank() || valor.trim().length() > maximo) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Revisa el campo " + campo + ".");
+    }
+    return valor.trim();
   }
 }

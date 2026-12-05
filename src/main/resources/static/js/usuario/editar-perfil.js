@@ -41,9 +41,6 @@ async function cargarUsuario() {
         document.getElementById("usuario").value =
             usuarioActual.usuario || "";
 
-        document.getElementById("estado").value =
-            usuarioActual.estado || "A";
-
     } catch (error) {
         console.error(error);
         mostrarMensaje(error.message, "danger");
@@ -61,24 +58,10 @@ document.getElementById("editarPerfilForm")
         }
 
         const payload = {
-            idUsuario: Number(usuarioId),
-
-            rol: {
-                idRol: usuarioActual.rol?.idRol
-            },
-
             nombres: document.getElementById("nombres").value.trim(),
             apellidos: document.getElementById("apellidos").value.trim(),
             correo: document.getElementById("correo").value.trim(),
-            usuario: document.getElementById("usuario").value.trim(),
-
-            // Se conserva el valor existente.
-            // No se muestra ni se modifica desde este formulario.
-            contrasenaHash: usuarioActual.contrasenaHash,
-
-            fechaRegistro: usuarioActual.fechaRegistro,
-
-            estado: document.getElementById("estado").value
+            usuario: document.getElementById("usuario").value.trim()
         };
 
         if (!payload.nombres || !payload.apellidos ||
@@ -92,7 +75,7 @@ document.getElementById("editarPerfilForm")
         boton.textContent = "Guardando...";
 
         try {
-            const response = await fetch(
+            const response = await window.viajoFetch(
                 `${API_USUARIOS}/${usuarioId}`,
                 {
                     method: "PUT",
@@ -104,7 +87,8 @@ document.getElementById("editarPerfilForm")
             );
 
             if (!response.ok) {
-                throw new Error("No fue posible actualizar el perfil.");
+                const error = await response.json().catch(() => null);
+                throw new Error(error?.mensaje || "No fue posible actualizar el perfil.");
             }
 
             mostrarMensaje("Perfil actualizado correctamente.", "success");

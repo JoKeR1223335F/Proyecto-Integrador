@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 012-01-sincronizar-secuencias-catalogos
+      author: proyecto_viajo
+      comment: "Corrige las secuencias de estados de moderación y motivos de rechazo tras insertar IDs explícitos"
+      changes:
+        - sql:
+            sql: |
+              LOCK TABLE estado_moderacion, motivo_rechazo IN SHARE ROW EXCLUSIVE MODE;
+
+              SELECT setval('estado_moderacion_id_estado_seq', estados.id_maximo, true)
+              FROM estado_moderacion_id_estado_seq AS secuencia
+              CROSS JOIN (SELECT MAX(id_estado) AS id_maximo FROM estado_moderacion) AS estados
+              WHERE estados.id_maximo >= secuencia.last_value
+                + CASE WHEN secuencia.is_called THEN 1 ELSE 0 END;
+
+              SELECT setval('motivo_rechazo_id_motivo_seq', motivos.id_maximo, true)
+              FROM motivo_rechazo_id_motivo_seq AS secuencia
+              CROSS JOIN (SELECT MAX(id_motivo) AS id_maximo FROM motivo_rechazo) AS motivos
+              WHERE motivos.id_maximo >= secuencia.last_value
+                + CASE WHEN secuencia.is_called THEN 1 ELSE 0 END;
+
+      # Retroceder las secuencias podría reutilizar IDs ya asignados.
+      rollback: empty

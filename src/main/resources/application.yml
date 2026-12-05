@@ -1,4 +1,12 @@
 spring:
+  config:
+    import: optional:file:./.env.local[.properties]
+  autoconfigure:
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+
+  main:
+    banner-mode: "off"
+
   application:
     name: Proyecto-Viajo
 
@@ -15,20 +23,63 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
-    show-sql: true
+    show-sql: false
     properties:
       hibernate:
         format_sql: true
 
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
 cloudinary:
-  cloud-name: u0qd2gbn
-  api-key: 547881639847554
-  api-secret: pJCgFFxQgpwIzQGNRsPeMtyBSpw
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+  api-key: ${CLOUDINARY_API_KEY:}
+  api-secret: ${CLOUDINARY_API_SECRET:}
 
 server:
+  address: ${VIAJO_BIND_ADDRESS:127.0.0.1}
+  port: ${VIAJO_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
   servlet:
     session:
-      timeout: 8h
+      timeout: 30m
+      tracking-modes: cookie
       cookie:
         http-only: true
         same-site: lax
+        secure: ${VIAJO_COOKIE_SECURE:false}
+
+logging:
+  structured:
+    format:
+      console: logstash
+  level:
+    root: INFO
+    org.hibernate.orm.jdbc.error: ERROR
+
+management:
+  server:
+    address: 127.0.0.1
+    port: ${VIAJO_MANAGEMENT_PORT:8081}
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+  metrics:
+    tags:
+      application: viajo
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true

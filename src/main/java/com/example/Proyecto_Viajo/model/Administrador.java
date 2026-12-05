@@ -1,5 +1,6 @@
 package com.example.Proyecto_Viajo.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -30,6 +31,7 @@ public class Administrador {
   private String correo;
 
   @Column(name = "contrasena_hash", nullable = false, length = 255)
+  @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
   private String contrasenaHash;
 
   @Column(name = "nombre_completo", nullable = false, length = 100)

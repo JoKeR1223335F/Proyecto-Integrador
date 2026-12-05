@@ -2,6 +2,24 @@
 
 Esta guía explica cómo iniciar el contenedor de PostgreSQL, comprobar que la base de datos y sus tablas estén disponibles y ejecutar tu proyecto Spring Boot.
 
+## Despliegue automatizado (Linux)
+
+Con Java 21, Docker Compose, `curl`, `openssl`, `flock` y `ss` (iproute2), ejecuta desde la raíz:
+
+```bash
+bash deploy/viajo.sh
+bash deploy/viajo.sh status
+```
+
+El script levanta PostgreSQL, ejecuta las pruebas con Maven, empaqueta el JAR y lo inicia fuera de Docker. Confirma que la aplicación y la conexión a PostgreSQL están listas antes de reportar éxito.
+
+- Aplicación: [http://localhost:8080/](http://localhost:8080/).
+- Administración: [http://localhost:8080/admin/login](http://localhost:8080/admin/login). Si se necesita configurar la cuenta inicial `admin@viajo.com`, el script genera `VIAJO_ADMIN_PASSWORD` en `.env.local` si ese archivo no existe. La variable inicializa la cuenta una vez; no reemplaza una contraseña ya configurada.
+- Salud y métricas: `http://127.0.0.1:8081/actuator/health/readiness` y `http://127.0.0.1:8081/actuator/prometheus`.
+- Registros JSON: `.run/viajo.log`. Para detener solo Java: `bash deploy/viajo.sh stop`.
+
+Consulta [la evidencia y los planes de los talleres](docs/entrega-talleres.md) para las pruebas de seguridad, la operación del servidor y Prometheus.
+
 ## 1. Requisitos previos
 
 Verifica que tengas instalados:
@@ -51,7 +69,7 @@ Debes encontrar el archivo `docker-compose.yml` o `compose.yaml`.
 Ejecuta:
 
 ```
-docker compose up -d
+docker compose up -d postgres
 ```
 
 Este comando descarga la imagen de PostgreSQL 17 si es necesario y crea e inicia el contenedor en segundo plano.
@@ -186,7 +204,7 @@ Una vez conectado, abre la base de datos `proyecto_viajo` y navega a Schemas →
 
 ## 4. Configurar Spring Boot para conectarse a PostgreSQL
 
-Abre el archivo `src/main/resources/application.properties` de tu proyecto.
+La configuración del proyecto está en `src/main/resources/application.yml`.
 
 Si utilizas Spring Data JPA con el controlador JDBC de PostgreSQL, la configuración puede ser:
 
@@ -201,8 +219,8 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: update
-    show-sql: true
+      ddl-auto: validate
+    show-sql: false
     properties:
       hibernate:
         format_sql: true
@@ -210,7 +228,7 @@ spring:
 
 Si ya tienes un archivo `application.properties` o `application.yml`, revisa primero su configuración y adapta estos valores en lugar de duplicarlos.
 
-Sobre `ddl-auto`: `update` puede crear o actualizar tablas a partir de tus entidades JPA, pero no ejecuta automáticamente cualquier script SQL que tengas. Si tu proyecto usa Flyway, Liquibase o un script SQL propio, debes seguir ese mecanismo. En un entorno de producción, conviene gestionar los cambios del esquema con migraciones.
+Liquibase aplica las migraciones durante el arranque; Hibernate valida el esquema con `ddl-auto: validate`.
 
 Verifica también que el `pom.xml` incluya las dependencias necesarias para Spring Data JPA y PostgreSQL, si ese es el enfoque utilizado en tu proyecto.
 
@@ -250,7 +268,7 @@ Si ejecutas desde IntelliJ IDEA, también puedes abrir la clase que contiene `@S
 
 ## 6. Probar los endpoints de la API
 
-Si tu aplicación utiliza el puerto predeterminado `8080` y tienes el controlador de roles que compartiste anteriormente, puedes probarlo desde Postman.
+El CRUD de roles requiere sesión de administrador. Para las escrituras, conserva la cookie de sesión y consulta `GET /api/csrf` para enviar el token en el encabezado indicado. Un ejemplo de lectura pública es `GET /api/publico/destinos`.
 
 GET
 
@@ -281,7 +299,7 @@ Body → raw → JSON:
 
 Estos ejemplos suponen que el endpoint existe, que el modelo tiene esos campos y que el identificador enviado coincide con el tipo de dato de la entidad.
 
-Si tienes habilitado Spring Boot Actuator, también puedes comprobar el estado de la aplicación mediante su endpoint de salud, si está expuesto.
+El estado de disponibilidad se consulta en `http://127.0.0.1:8081/actuator/health/readiness`.
 
 ## 7. Detener el proyecto y el contenedor
 
@@ -298,7 +316,7 @@ Esto elimina el contenedor, pero conserva los datos en el volumen `postgres_data
 Para volver a levantarlo otro día, entra nuevamente en `docker` y ejecuta:
 
 ```
-docker compose up -d
+docker compose up -d postgres
 ```
 
 No ejecutes `docker compose down -v` si deseas conservar tus datos, porque la opción `-v` elimina los volúmenes asociados.
@@ -306,11 +324,11 @@ No ejecutes `docker compose down -v` si deseas conservar tus datos, porque la op
 ## Resumen del procedimiento
 
 1. Entrar a la carpeta del proyecto y luego a `docker`.
-2. Ejecutar `docker compose up -d`.
+2. Ejecutar `docker compose up -d postgres`.
 3. Comprobar el contenedor con `docker compose ps`.
 4. Revisar la base de datos y las tablas con `docker exec ... psql` y `\dt`.
 5. Volver a la raíz de `Proyecto_Viajo`.
-6. Verificar `application.properties` y las dependencias.
+6. Verificar `application.yml` y las dependencias.
 7. Ejecutar `mvn spring-boot:run` o el Maven Wrapper.
 8. Probar los endpoints en Postman.
 

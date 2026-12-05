@@ -1,7 +1,7 @@
 databaseChangeLog:
   # ============================================================
   # Administrador inicial para el panel de gestión
-  # Credenciales: admin@viajo.com / Admin1234
+  # La credencial histórica queda desactivada en el cambio 014.
   # ============================================================
   - changeSet:
       id: 010-02-administrador-inicial

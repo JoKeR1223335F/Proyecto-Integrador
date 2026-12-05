@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.nio.charset.StandardCharsets;
 
 @Service
 public class AdministradorService {
@@ -25,11 +26,12 @@ public class AdministradorService {
     this.passwordEncoder = passwordEncoder;
   }
 
-  @Transactional
+  @Transactional(noRollbackFor = IllegalArgumentException.class)
   public Administrador autenticar(String correo, String contrasena) {
 
     if (correo == null || correo.isBlank() ||
-        contrasena == null || contrasena.isBlank()) {
+        contrasena == null || contrasena.isBlank() ||
+        contrasena.getBytes(StandardCharsets.UTF_8).length > 72) {
 
       throw new IllegalArgumentException(
           "Correo y contraseña son obligatorios.");
@@ -83,5 +85,20 @@ public class AdministradorService {
     administradorRepository.save(administrador);
 
     return administrador;
+  }
+
+  @Transactional
+  public void configurarInicial(String contrasena) {
+    if (contrasena.isBlank()) return;
+    if (contrasena.length() < 16 || contrasena.getBytes(StandardCharsets.UTF_8).length > 72) {
+      throw new IllegalArgumentException("VIAJO_ADMIN_PASSWORD debe tener al menos 16 caracteres y hasta 72 bytes.");
+    }
+    administradorRepository.findByCorreoIgnoreCase("admin@viajo.com")
+        .filter(admin -> "SIN_CONFIGURAR".equals(admin.getContrasenaHash()))
+        .ifPresent(admin -> {
+          admin.setContrasenaHash(passwordEncoder.encode(contrasena));
+          admin.setEstado("ACTIVO");
+          admin.setIntentosFallidos(0);
+        });
   }
 }

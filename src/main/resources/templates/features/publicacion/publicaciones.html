@@ -37,6 +37,8 @@
 
   <main class="container py-5">
 
+    <p th:if="${mensaje}" th:text="${mensaje}" class="alert alert-success" role="status"></p>
+
     <!-- ENCABEZADO -->
     <section class="publicaciones-heading text-center mb-5">
       <span>COMPARTE Y DESCUBRE</span>
@@ -58,7 +60,8 @@
         </button>
       </div>
 
-      <a href="/publicaciones/nueva" class="btn-crear-publicacion">
+      <a th:href="${session.administradorId != null} ? @{/admin/publicaciones/formulario} : @{/publicaciones/nueva}"
+        class="btn-crear-publicacion">
         + Crear publicación
       </a>
 

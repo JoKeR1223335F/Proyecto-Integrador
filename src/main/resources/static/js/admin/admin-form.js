@@ -83,9 +83,12 @@
     entrada.id = "campo-" + campo.name;
     entrada.name = campo.name;
 
-    if (campo.max && entrada.tagName !== "SELECT") entrada.maxLength = campo.max;
-    if (campo.min !== undefined && entrada.type === "number") entrada.min = campo.min;
-    if (campo.max !== undefined && entrada.type === "number") entrada.max = campo.max;
+    if (entrada.type === "number" || entrada.type === "date") {
+      if (campo.min !== undefined) entrada.min = campo.min;
+      if (campo.max !== undefined) entrada.max = campo.max;
+    } else if (campo.max && entrada.tagName !== "SELECT") {
+      entrada.maxLength = campo.max;
+    }
     if (campo.step && entrada.type === "number") entrada.step = campo.step;
     if (campo.pattern && entrada.tagName === "INPUT") entrada.pattern = campo.pattern;
 

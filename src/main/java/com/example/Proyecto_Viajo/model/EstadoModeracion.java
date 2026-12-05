@@ -5,12 +5,17 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Entity
 @Table(name = "estado_moderacion")
 @Getter
 @Setter
 @NoArgsConstructor
 public class EstadoModeracion {
+
+  public static final String PENDIENTE = "PENDIENTE";
+  public static final List<String> ESTADOS_PUBLICOS = List.of(PENDIENTE, "APROBADO");
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)

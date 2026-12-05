@@ -1,6 +1,7 @@
 package com.example.Proyecto_Viajo.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.PastOrPresent;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
@@ -14,6 +15,9 @@ import java.time.LocalDateTime;
 @Setter
 @NoArgsConstructor
 public class Visitante {
+
+  public static final String MENSAJE_FECHA_NACIMIENTO =
+      "La fecha de nacimiento no puede ser posterior a hoy.";
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -35,6 +39,7 @@ public class Visitante {
   private String paisResidencia;
 
   @Column(name = "fecha_nacimiento")
+  @PastOrPresent(message = MENSAJE_FECHA_NACIMIENTO)
   private LocalDate fechaNacimiento;
 
   @Column(name = "creado_en", nullable = false, updatable = false)

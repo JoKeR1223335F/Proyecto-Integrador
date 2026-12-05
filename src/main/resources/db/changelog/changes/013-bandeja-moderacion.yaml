@@ -1,0 +1,89 @@
+databaseChangeLog:
+  - changeSet:
+      id: 013-01-notificar-decision-moderacion
+      author: proyecto_viajo
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE FUNCTION fn_notificar_moderacion() RETURNS TRIGGER LANGUAGE plpgsql AS $$
+              DECLARE
+                estado VARCHAR(20);
+                asunto TEXT;
+                etiqueta TEXT;
+              BEGIN
+                SELECT nombre_estado INTO estado FROM estado_moderacion WHERE id_estado = NEW.estado_moderacion;
+                IF estado NOT IN ('APROBADO', 'RECHAZADO') THEN
+                  RETURN NEW;
+                END IF;
+                IF TG_TABLE_NAME = 'comentario' THEN
+                  SELECT titulo INTO asunto FROM publicacion WHERE id_publicacion = NEW.id_publicacion;
+                  etiqueta := 'comentario en «' || asunto || '»';
+                ELSE
+                  etiqueta := 'publicación «' || NEW.titulo || '»';
+                END IF;
+                INSERT INTO notificacion (id_visitante, titulo, mensaje, tipo)
+                VALUES (NEW.id_visitante, 'Resultado de moderación',
+                    format('Resultado para tu %s: %s.', etiqueta, lower(estado)), 'MODERACION');
+                RETURN NEW;
+              END;
+              $$;
+        - sql:
+            sql: |
+              CREATE TRIGGER trg_comentario_notificar_moderacion
+              AFTER UPDATE OF estado_moderacion ON comentario FOR EACH ROW
+              WHEN (OLD.estado_moderacion IS DISTINCT FROM NEW.estado_moderacion)
+              EXECUTE FUNCTION fn_notificar_moderacion();
+        - sql:
+            sql: |
+              CREATE TRIGGER trg_publicacion_notificar_moderacion
+              AFTER UPDATE OF estado_moderacion ON publicacion FOR EACH ROW
+              WHEN (OLD.estado_moderacion IS DISTINCT FROM NEW.estado_moderacion)
+              EXECUTE FUNCTION fn_notificar_moderacion();
+      rollback:
+        - sql:
+            sql: |
+              DROP TRIGGER IF EXISTS trg_comentario_notificar_moderacion ON comentario;
+              DROP TRIGGER IF EXISTS trg_publicacion_notificar_moderacion ON publicacion;
+              DROP FUNCTION IF EXISTS fn_notificar_moderacion();
+
+  - changeSet:
+      id: 013-02-aplicar-decision-moderacion
+      author: proyecto_viajo
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE FUNCTION fn_aplicar_moderacion() RETURNS TRIGGER LANGUAGE plpgsql AS $$
+              BEGIN
+                IF TG_OP = 'UPDATE' AND NEW.id_estado_moderacion = OLD.id_estado_moderacion THEN
+                  RETURN NEW;
+                END IF;
+                IF NEW.tipo_objeto = 'COMENTARIO' THEN
+                  UPDATE comentario SET estado_moderacion = NEW.id_estado_moderacion
+                  WHERE id_comentario = NEW.id_objeto;
+                ELSIF NEW.tipo_objeto = 'PUBLICACION' THEN
+                  UPDATE publicacion SET estado_moderacion = NEW.id_estado_moderacion,
+                    publicada_en = CASE WHEN EXISTS (
+                      SELECT 1 FROM estado_moderacion
+                      WHERE id_estado = NEW.id_estado_moderacion AND nombre_estado = 'APROBADO'
+                    ) THEN COALESCE(publicada_en, CURRENT_TIMESTAMP) ELSE publicada_en END
+                  WHERE id_publicacion = NEW.id_objeto;
+                ELSE
+                  RETURN NEW;
+                END IF;
+                IF NOT FOUND THEN
+                  RAISE EXCEPTION 'El contenido de la moderación no existe' USING ERRCODE = '23503';
+                END IF;
+                RETURN NEW;
+              END;
+              $$;
+        - sql:
+            sql: |
+              CREATE TRIGGER trg_moderacion_aplicar_decision AFTER INSERT OR UPDATE OF id_estado_moderacion
+              ON moderacion FOR EACH ROW EXECUTE FUNCTION fn_aplicar_moderacion();
+      rollback:
+        - sql:
+            sql: |
+              DROP TRIGGER IF EXISTS trg_moderacion_aplicar_decision ON moderacion;
+              DROP FUNCTION IF EXISTS fn_aplicar_moderacion();

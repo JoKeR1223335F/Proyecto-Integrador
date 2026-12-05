@@ -19,3 +19,13 @@ databaseChangeLog:
       file: db/changelog/changes/009-vistas.yaml
   - include:
       file: db/changelog/changes/010-admin-inicial.yaml
+  - include:
+      file: db/changelog/changes/011-secuencia-rol.yaml
+  - include:
+      file: db/changelog/changes/012-secuencias-catalogos.yaml
+  - include:
+      file: db/changelog/changes/013-bandeja-moderacion.yaml
+  - include:
+      file: db/changelog/changes/014-credencial-inicial.yaml
+  - include:
+      file: db/changelog/changes/015-comentarios-visibles.yaml

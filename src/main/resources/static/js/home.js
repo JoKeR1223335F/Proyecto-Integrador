@@ -3,8 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     cargarDestinos();
 });
 
-const API_DESTINOS = "/api/destinos";
-const API_IMAGENES = "/api/destino-imagenes/destino";
+const API_DESTINOS = "/api/publico/destinos";
 
 const IMAGEN_DEFAULT =
     "https://placehold.co/600x400?text=Destino";
@@ -136,7 +135,7 @@ async function obtenerImagenPrincipal(idDestino) {
     try {
 
         const response = await fetch(
-            `${API_IMAGENES}/${idDestino}`
+            `${API_DESTINOS}/${idDestino}/imagenes`
         );
 
         if (!response.ok) {

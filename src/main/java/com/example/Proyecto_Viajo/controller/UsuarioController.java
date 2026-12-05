@@ -8,28 +8,34 @@ import com.example.Proyecto_Viajo.dto.auth.RegistroRequest;
 import com.example.Proyecto_Viajo.dto.auth.RegistroResponse;
 import com.example.Proyecto_Viajo.model.Usuario;
 import com.example.Proyecto_Viajo.repository.UsuarioRepository;
+import com.example.Proyecto_Viajo.service.SesionService;
 import com.example.Proyecto_Viajo.service.UsuarioService;
 
-import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/usuarios")
-@CrossOrigin(origins = "*")
 public class UsuarioController
     extends CrudController<Usuario, Long> {
 
   private final UsuarioService usuarioService;
+  private final SesionService sesiones;
 
   public UsuarioController(
       UsuarioRepository repository,
-      UsuarioService usuarioService) {
+      UsuarioService usuarioService, SesionService sesiones) {
 
     super(repository);
     this.usuarioService = usuarioService;
+    this.sesiones = sesiones;
   }
 
   // ==========================================
@@ -39,7 +45,7 @@ public class UsuarioController
   @PostMapping("/autenticar")
   public ResponseEntity<?> autenticar(
       @RequestBody LoginRequest request,
-      HttpSession session) {
+      HttpServletRequest servletRequest, HttpServletResponse response) {
 
     try {
 
@@ -50,23 +56,23 @@ public class UsuarioController
           request.contrasena().isBlank()) {
 
         return ResponseEntity.badRequest()
-            .body("Correo y contraseña son obligatorios");
+            .body(Map.of("mensaje", "Correo y contraseña son obligatorios."));
       }
 
       Long idUsuario = usuarioService.autenticar(
           request.correo().trim(),
           request.contrasena());
 
-      // Guardar identificador en la sesión
-      session.setAttribute("usuarioId", idUsuario);
+      sesiones.iniciar(servletRequest, response, idUsuario, "VISITANTE", null);
 
       return ResponseEntity.ok(
           new LoginResponse(idUsuario));
 
     } catch (IllegalArgumentException e) {
+      sesiones.registrarAcceso("VISITANTE", false);
 
       return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-          .body(e.getMessage());
+          .body(Map.of("mensaje", "Credenciales incorrectas."));
     }
   }
 
@@ -91,16 +97,8 @@ public class UsuarioController
           .status(HttpStatus.CREATED)
           .body(respuesta);
 
-    } catch (IllegalArgumentException e) {
-
-      return ResponseEntity.badRequest()
-          .body(e.getMessage());
-
-    } catch (Exception e) {
-
-      return ResponseEntity
-          .status(HttpStatus.INTERNAL_SERVER_ERROR)
-          .body("No fue posible registrar el usuario");
+    } catch (ResponseStatusException e) {
+      return ResponseEntity.status(e.getStatusCode()).body(Map.of("mensaje", e.getReason()));
     }
   }
 
@@ -110,11 +108,15 @@ public class UsuarioController
 
   @PostMapping("/cerrar-sesion")
   public ResponseEntity<?> cerrarSesion(
-      HttpSession session) {
+      HttpServletRequest request, HttpServletResponse response) {
 
-    session.invalidate();
+    sesiones.cerrar(request, response);
+    return ResponseEntity.noContent().build();
+  }
 
-    return ResponseEntity.ok(
-        "Sesión cerrada correctamente");
+  @Override
+  @PutMapping("/{id}")
+  public ResponseEntity<Usuario> actualizar(@PathVariable Long id, @RequestBody Usuario cambios) {
+    return ResponseEntity.ok(usuarioService.actualizar(id, cambios));
   }
 }

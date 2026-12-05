@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: 011-01-sincronizar-secuencia-rol
+      author: proyecto_viajo
+      comment: "Corrige la secuencia de rol tras insertar IDs explícitos"
+      changes:
+        - sql:
+            sql: |
+              LOCK TABLE rol IN SHARE ROW EXCLUSIVE MODE;
+
+              SELECT setval('rol_id_rol_seq', roles.id_maximo, true)
+              FROM rol_id_rol_seq AS secuencia
+              CROSS JOIN (SELECT MAX(id_rol) AS id_maximo FROM rol) AS roles
+              WHERE roles.id_maximo >= secuencia.last_value
+                + CASE WHEN secuencia.is_called THEN 1 ELSE 0 END;
+
+      # Retroceder la secuencia podría reutilizar IDs ya asignados.
+      rollback: empty

@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
             mensajeRegistro.classList.add("d-none");
 
             // PASO 1: REGISTRAR USUARIO
-            const respuestaRegistro = await fetch(API_REGISTRO, {
+            const respuestaRegistro = await window.viajoFetch(API_REGISTRO, {
 
                 method: "POST",
 
@@ -141,7 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             // PASO 2: AUTENTICAR USUARIO
-            const respuestaLogin = await fetch(API_AUTENTICAR, {
+            const respuestaLogin = await window.viajoFetch(API_AUTENTICAR, {
 
                 method: "POST",
 

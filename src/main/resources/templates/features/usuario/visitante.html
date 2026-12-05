@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Mi perfil de visitante | Viajo', '/css/usuario/usuario.css')}"></head>
+<body class="usuario-page">
+  <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+  <main class="container py-5">
+    <div class="preferencias-container">
+      <h1 th:text="${editando} ? 'Editar perfil de visitante' : 'Activar perfil de visitante'">Perfil de visitante</h1>
+      <p class="text-muted">
+        El perfil de visitante te permite elegir experiencias de turismo y participar en la comunidad.
+        El tipo de turismo es obligatorio. El teléfono, el país y la fecha de nacimiento son opcionales.
+      </p>
+      <p th:if="${tipos.isEmpty() and tipoInactivo == null}" class="alert alert-info">
+        Por ahora no hay tipos de turismo activos para seleccionar.
+      </p>
+      <form th:action="@{/usuario/visitante}" th:object="${datos}" method="post" class="usuario-card">
+        <div class="mb-3">
+          <label for="codigoTipoTurismo" class="form-label">Tipo de turismo</label>
+          <select th:field="*{codigoTipoTurismo}" class="form-select" required>
+            <option value="">Selecciona un tipo de turismo</option>
+            <option th:if="${tipoInactivo}" th:value="${tipoInactivo.codigo}"
+              th:text="|${tipoInactivo.descripcion} (selección actual)|"></option>
+            <option th:each="tipo : ${tipos}" th:value="${tipo.codigo}" th:text="${tipo.descripcion}"></option>
+          </select>
+          <div class="text-danger" th:errors="*{codigoTipoTurismo}"></div>
+        </div>
+        <div class="mb-3">
+          <label for="telefono" class="form-label">Teléfono</label>
+          <input type="tel" th:field="*{telefono}" class="form-control" maxlength="20" autocomplete="tel">
+          <div class="text-danger" th:errors="*{telefono}"></div>
+        </div>
+        <div class="mb-3">
+          <label for="paisResidencia" class="form-label">País de residencia</label>
+          <input type="text" th:field="*{paisResidencia}" class="form-control" maxlength="100" autocomplete="country-name">
+          <div class="text-danger" th:errors="*{paisResidencia}"></div>
+        </div>
+        <div class="mb-4">
+          <label for="fechaNacimiento" class="form-label">Fecha de nacimiento</label>
+          <input type="date" th:field="*{fechaNacimiento}" th:max="${fechaMaximaNacimiento}"
+            class="form-control" autocomplete="bday">
+          <div class="text-danger" th:errors="*{fechaNacimiento}"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" th:disabled="${tipos.isEmpty() and tipoInactivo == null}"
+          th:text="${editando} ? 'Guardar cambios' : 'Activar mi perfil'">Guardar</button>
+        <a th:href="@{/usuario}" class="btn btn-outline-secondary">Volver a mi perfil</a>
+      </form>
+    </div>
+  </main>
+  <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

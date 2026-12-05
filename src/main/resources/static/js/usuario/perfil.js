@@ -93,6 +93,10 @@ function mostrarUsuario(usuario) {
 }
 
 function mostrarVisitante(visitante) {
+    document.getElementById("enlacePerfilVisitante").textContent = visitante
+        ? "Editar perfil de visitante"
+        : "Activar perfil de visitante";
+
     document.getElementById("fechaNacimiento").textContent =
         visitante?.fechaNacimiento || "Sin registrar";
 

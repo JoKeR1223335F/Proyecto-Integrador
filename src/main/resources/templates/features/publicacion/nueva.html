@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Nueva publicación | Viajo', '/css/publicaciones.css')}"></head>
+<body class="publicaciones-page">
+  <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+  <main class="container py-5">
+    <h1>Nueva publicación</h1>
+    <p class="text-muted">Comparte tu experiencia en un destino. Tu publicación será visible de inmediato y quedará pendiente de revisión.</p>
+    <p th:unless="${tienePerfil}" class="alert alert-warning">
+      <a th:href="@{/usuario/visitante}" class="alert-link">Activa tu perfil de visitante</a> para publicar.
+    </p>
+    <p th:if="${tienePerfil and destinos.isEmpty()}" class="alert alert-info">
+      Todavía no hay destinos publicados donde puedas compartir una experiencia.
+    </p>
+
+    <form th:if="${tienePerfil and !destinos.isEmpty()}" th:action="@{/publicaciones/nueva}"
+      th:object="${publicacion}" method="post" class="card card-body">
+      <div class="mb-3">
+        <label for="idDestino" class="form-label">Destino</label>
+        <select class="form-select" th:field="*{idDestino}" required>
+          <option value="">Selecciona un destino</option>
+          <option th:each="destino : ${destinos}" th:value="${destino.idDestino}" th:text="${destino.nombre}"></option>
+        </select>
+        <div class="text-danger" th:errors="*{idDestino}"></div>
+      </div>
+      <div class="mb-3">
+        <label for="titulo" class="form-label">Título</label>
+        <input type="text" class="form-control" th:field="*{titulo}" maxlength="200" required>
+        <div class="text-danger" th:errors="*{titulo}"></div>
+      </div>
+      <div class="mb-3">
+        <label for="contenido" class="form-label">Experiencia</label>
+        <textarea class="form-control" th:field="*{contenido}" rows="6" required></textarea>
+        <div class="text-danger" th:errors="*{contenido}"></div>
+      </div>
+      <button type="submit" class="btn btn-primary align-self-start">Publicar</button>
+    </form>
+
+    <a th:href="@{/publicaciones}" class="btn btn-outline-secondary mt-3">Volver a publicaciones</a>
+  </main>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

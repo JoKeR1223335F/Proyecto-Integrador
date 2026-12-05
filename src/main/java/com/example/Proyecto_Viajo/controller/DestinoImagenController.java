@@ -17,7 +17,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/destino-imagenes")
-@CrossOrigin(origins = "*")
 public class DestinoImagenController {
 
   private final DestinoImagenService imagenService;
@@ -110,4 +109,15 @@ public class DestinoImagenController {
           e.getMessage());
     }
   }
+
+  @PutMapping("/{id}")
+  public ResponseEntity<DestinoImagen> corregir(@PathVariable Long id, @RequestBody CorreccionImagen datos) {
+    try {
+      return ResponseEntity.ok(imagenService.corregir(id, datos.textoAlternativo(), datos.orden(), datos.esPrincipal()));
+    } catch (IllegalArgumentException error) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, error.getMessage());
+    }
+  }
+
+  public record CorreccionImagen(String textoAlternativo, Integer orden, Boolean esPrincipal) {}
 }

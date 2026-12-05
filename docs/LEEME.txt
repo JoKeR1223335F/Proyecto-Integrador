@@ -1,0 +1,45 @@
+VIAJO · Curso Integrador I · Universidad Tecnológica del Perú
+Anexos del trabajo final · corte de evidencia: 05/12/2026
+
+El documento principal se entrega como VIAJO_Trabajo_Final_UTP.docx.
+Extrae este ZIP en una carpeta de la que puedas leer los archivos.
+
+BD/DDL_VIAJO.sql
+  Esquema SQL de PostgreSQL 17.11: 26 tablas de la aplicación, tres vistas,
+  restricciones, índices y funciones. Se verificó en una base vacía.
+  Ejemplo de restauración del esquema:
+    psql --single-transaction -v ON_ERROR_STOP=1 -d BD_VACIA -f BD/DDL_VIAJO.sql
+  El script no incluye filas. Para levantar VIAJO, usa las migraciones y el
+  catálogo inicial instalados por Liquibase, como indica README.md del proyecto.
+
+prototipo/Prototipo_VIAJO.html
+  Abrir con un navegador sin iniciar servicios. Cambiar entre A (web),
+  B (móvil) y C (escritorio). Cada alternativa tiene seis vistas navegables.
+  Recorrido de prueba: activar un perfil de ejemplo, filtrar destinos, publicar,
+  comentar, registrar una moderación y revisar su mensaje. Los datos son
+  ficticios y se reinician al recargar el archivo.
+
+reportes-demo/
+  Demo Java 21 independiente del portal. Incluye Guava, Commons IO y POI.
+  Los archivos en salidas/ son ejemplos generados con datos ficticios.
+  Para reproducir, en Linux con Java 21 y Maven, desde reportes-demo/:
+    mvn -q dependency:copy-dependencies -DincludeScope=runtime
+    javac -cp 'target/dependency/*' -d target DemoInformes.java
+    java -cp 'target:target/dependency/*' DemoInformes
+  La ejecución deja panel.xlsx y resumen.docx en reportes-demo/ respecto
+  al directorio actual. En Windows, usa punto y coma como separador de classpath.
+
+evidencias/
+  - surefire/: resultados TXT de las cuatro clases unitarias y la de integración.
+  - verificacion-local.txt: comprobaciones de aplicación, BD y observabilidad.
+  - maven-runtime.txt: listado de dependencias Maven que se consultó con OSV.
+  - escaneo-osv.csv: resultados por componente. Avisos vacíos indican que la
+    respuesta de la consulta no reportó coincidencias para esa versión.
+  - consultar_osv.py: script reproducible con Python 3 e Internet. Desde el
+    repositorio y con este anexo extraído en la ruta indicada:
+      ./mvnw -q dependency:list -DincludeScope=runtime -DoutputFile=target/runtime.txt
+      python3 RUTA_ANEXOS/evidencias/consultar_osv.py target/runtime.txt target/escaneo-osv.csv
+
+Repositorio configurado: https://github.com/JoKeR1223335F/Proyecto-Integrador
+Aplicación de demostración: http://localhost:8080/
+La URL local requiere ejecutar el JAR de VIAJO en el mismo equipo.

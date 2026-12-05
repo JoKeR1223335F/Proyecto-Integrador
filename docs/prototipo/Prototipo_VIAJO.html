@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIAJO · Prototipo interactivo del Curso Integrador I</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.5 Arial, sans-serif; color: #1d2939; background: #edf2f6; }
+  body { margin: 0; padding: 1.25rem; }
+  main { max-width: 70rem; margin: auto; }
+  header { margin-bottom: 1.2rem; }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 .6rem; }
+  p { margin: .55rem 0; }
+  .marca { color: #c90035; font-weight: bold; }
+  #marco { --tema: #117968; background: white; border: 1px solid #a7b5c5; border-radius: .8rem; overflow: hidden; }
+  #marco[data-alternativa="B"] { --tema: #2357a4; max-width: 30rem; margin: auto; border-radius: 1.5rem; border-width: .35rem; }
+  #marco[data-alternativa="C"] { --tema: #634897; display: grid; grid-template: "barra barra" auto "menu contenido" 1fr / 13rem minmax(0, 1fr); }
+  #barra { grid-area: barra; background: var(--tema); color: white; padding: .8rem 1rem; font-weight: bold; }
+  #menu { grid-area: menu; display: flex; flex-wrap: wrap; gap: .35rem; padding: .7rem; background: #f1f5f8; }
+  [data-alternativa="C"] #menu { flex-direction: column; align-items: stretch; }
+  [data-alternativa="B"] #menu button { flex-basis: 28%; }
+  #contenido { grid-area: contenido; padding: 1.15rem; min-height: 22rem; }
+  button, input, textarea, select { font: inherit; }
+  input, select, textarea { padding: .45rem; border: 1px solid #73849a; border-radius: .3rem; }
+  button { background: white; border: 1px solid var(--tema, #117968); color: var(--tema, #117968); cursor: pointer; padding: .37rem .65rem; border-radius: .3rem; }
+  button[aria-current], .primario { background: var(--tema, #117968); color: white; }
+  :focus-visible { outline: .15rem solid #ad213e; outline-offset: .14rem; }
+  .campo { display: grid; max-width: 32rem; gap: .2rem; margin: .7rem 0; }
+  .tarjeta { border: 1px solid #bcc8d4; border-radius: .45rem; padding: .75rem; margin: .7rem 0; }
+  .detalle { color: #43566c; font-size: .93rem; }
+  #aviso:empty { display: none; }
+  #aviso { background: #e7f4ef; border-left: .25rem solid #117968; padding: .4rem .65rem; margin-bottom: .85rem; }
+  @media (max-width: 42rem) {
+    body { padding: .6rem; }
+    #marco[data-alternativa="C"] { display: block; }
+    [data-alternativa="C"] #menu { flex-direction: row; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="marca">VIAJO · Curso Integrador I · UTP</p>
+    <h1>Prototipo interactivo de VIAJO</h1>
+    <p>Elige una alternativa y recorre sus seis pantallas. La maqueta usa datos ficticios; los cambios se pierden al cerrar o recargar.</p>
+    <label class="campo" for="alternativa">Alternativa de solución
+      <select id="alternativa">
+        <option value="A">A · Portal web MVC — 70 % Java previsto</option>
+        <option value="B">B · Android Java + API — 85 % Java previsto</option>
+        <option value="C">C · JavaFX + API — 90 % Java previsto</option>
+      </select>
+    </label>
+  </header>
+  <div id="marco" data-alternativa="A">
+    <div id="barra">VIAJO / Portal web</div>
+    <nav id="menu" aria-label="Pantallas del prototipo">
+      <button type="button" data-pantalla="perfil">1. Cuenta y perfil</button>
+      <button type="button" data-pantalla="catalogo">2. Destinos</button>
+      <button type="button" data-pantalla="detalle">3. Detalle y comentarios</button>
+      <button type="button" data-pantalla="publicacion">4. Nueva publicación</button>
+      <button type="button" data-pantalla="moderacion">5. Moderación</button>
+      <button type="button" data-pantalla="mensajes">6. Mensajes</button>
+    </nav>
+    <div id="contenido">
+      <div id="aviso" role="status" aria-live="polite"></div>
+      <section data-vista="perfil">
+        <h2 tabindex="-1">Cuenta y perfil</h2>
+        <p>Cuenta ficticia: <strong>@ruta_ica_demo</strong> · Sesión simulada.</p>
+        <form id="perfil">
+          <label class="campo">Tipo de turismo
+            <select id="tipo" required><option value="">Elige una opción</option><option>Cultural</option><option>Naturaleza</option><option>Aventura</option></select>
+          </label>
+          <label class="campo">País de residencia (opcional)<input maxlength="80"></label>
+          <button class="primario" type="submit">Activar o guardar mi perfil</button>
+        </form>
+      </section>
+      <section data-vista="catalogo" hidden>
+        <h2 tabindex="-1">Catálogo de destinos</h2>
+        <label class="campo">Buscar por nombre o categoría<input type="search" id="filtro"></label>
+        <div id="destinos"></div>
+      </section>
+      <section data-vista="detalle" hidden>
+        <h2 id="titulo-destino" tabindex="-1">Huacachina</h2>
+        <p id="descripcion-destino"></p>
+        <div id="aportes"></div>
+        <form id="comentario">
+          <label class="campo">Publicación
+            <select id="publicacion-comentada" required></select>
+          </label>
+          <label class="campo">Escribe tu comentario
+            <textarea id="texto-comentario" required maxlength="2000" rows="3"></textarea>
+          </label>
+          <button class="primario" type="submit">Comentar</button>
+        </form>
+      </section>
+      <section data-vista="publicacion" hidden>
+        <h2 tabindex="-1">Nueva publicación</h2>
+        <form id="publicar">
+          <label class="campo">Destino
+            <select id="destino-publicado"></select>
+          </label>
+          <label class="campo">Título<input id="titulo" required maxlength="150"></label>
+          <label class="campo">Experiencia<textarea id="texto" required rows="4"></textarea></label>
+          <button class="primario" type="submit">Publicar</button>
+        </form>
+      </section>
+      <section data-vista="moderacion" hidden>
+        <h2 tabindex="-1">Gestión · Moderación</h2>
+        <p class="detalle">Pantalla de demostración de una cuenta administrativa.</p>
+        <form id="moderar">
+          <label class="campo">Contenido a revisar<select id="objeto" required></select></label>
+          <label class="campo">Decisión<select id="decision"><option>APROBADO</option><option>RECHAZADO</option></select></label>
+          <button class="primario" type="submit">Registrar decisión</button>
+        </form>
+      </section>
+      <section data-vista="mensajes" hidden>
+        <h2 tabindex="-1">Bandeja de mensajes</h2>
+        <div id="mensajes"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<script>
+  "use strict";
+  const buscar = id => document.getElementById(id);
+  const alias = "@ruta_ica_demo";
+  const variantes = { A: "Portal web", B: "App móvil", C: "Aplicación de escritorio" };
+  const destinos = [
+    { nombre: "Huacachina", categoria: "Aventura", descripcion: "Oasis y dunas a pocos minutos de Ica." },
+    { nombre: "Paracas", categoria: "Naturaleza", descripcion: "Paisajes costeros y rutas de observación." }
+  ];
+  const aportes = [{
+    id: 1, destino: "Huacachina", tipo: "Publicación", titulo: "Una tarde en las dunas",
+    texto: "Conviene visitar el oasis al final de la tarde.", estado: "PENDIENTE"
+  }, {
+    id: 2, publicacion: 1, tipo: "Comentario", texto: "El paseo al atardecer es muy recomendable.", estado: "PENDIENTE"
+  }];
+  const avisos = [];
+  let destinoActual = destinos[0];
+  let perfilActivo = false;
+  const visible = aporte => aporte.estado !== "RECHAZADO";
+  const avisar = texto => { buscar("aviso").textContent = texto; };
+
+  function agregar(etiqueta, padre, texto = "") {
+    const nodo = document.createElement(etiqueta);
+    nodo.textContent = texto;
+    padre.appendChild(nodo);
+    return nodo;
+  }
+
+  function tarjeta(padre) {
+    const nodo = agregar("article", padre);
+    nodo.classList.add("tarjeta");
+    return nodo;
+  }
+
+  function opciones(select, pares) {
+    select.replaceChildren(...pares.map(([valor, etiqueta]) => new Option(etiqueta, valor)));
+    select.disabled = pares.length === 0;
+  }
+
+  function renderCatalogo() {
+    const contenedor = buscar("destinos");
+    contenedor.replaceChildren();
+    const filtro = buscar("filtro").value.trim().toLowerCase();
+    destinos.filter(destino => `${destino.nombre} ${destino.categoria}`.toLowerCase().includes(filtro))
+      .forEach(destino => {
+        const ficha = tarjeta(contenedor);
+        agregar("h3", ficha, destino.nombre);
+        agregar("p", ficha, `${destino.categoria} · ${destino.descripcion}`);
+        agregar("button", ficha, "Ver destino").onclick = () => {
+          destinoActual = destino;
+          mostrar("detalle");
+        };
+      });
+    if (!contenedor.childElementCount) agregar("p", contenedor, "No hay coincidencias.");
+  }
+
+  function renderDetalle() {
+    buscar("titulo-destino").textContent = destinoActual.nombre;
+    buscar("descripcion-destino").textContent = destinoActual.descripcion;
+    const contenedor = buscar("aportes");
+    contenedor.replaceChildren();
+    const publicaciones = aportes.filter(aporte => aporte.destino === destinoActual.nombre && visible(aporte));
+    if (publicaciones.length === 0) agregar("p", contenedor, "Aún no hay publicaciones visibles.");
+    publicaciones.forEach(publicacion => {
+      const ficha = tarjeta(contenedor);
+      agregar("h3", ficha, publicacion.titulo);
+      agregar("p", ficha, `${alias} · ${publicacion.estado}`);
+      agregar("p", ficha, publicacion.texto);
+      aportes.filter(aporte => aporte.publicacion === publicacion.id && visible(aporte))
+        .forEach(aporte => agregar("p", ficha, `${alias}: ${aporte.texto}`));
+    });
+    opciones(buscar("publicacion-comentada"), publicaciones.map(item => [item.id, item.titulo]));
+    buscar("comentario").hidden = publicaciones.length === 0;
+  }
+
+  function renderMensajes() {
+    const contenedor = buscar("mensajes");
+    contenedor.replaceChildren();
+    if (avisos.length === 0) agregar("p", contenedor, "Todavía no tienes avisos.");
+    avisos.forEach(aviso => {
+      const ficha = tarjeta(contenedor);
+      agregar("p", ficha, aviso.texto);
+      if (aviso.leido) {
+        agregar("p", ficha, "Leído");
+      } else {
+        agregar("button", ficha, "Marcar como leído").onclick = () => {
+          aviso.leido = true;
+          renderMensajes();
+        };
+      }
+    });
+  }
+
+  function mostrar(pantalla, mensaje = "", enfocar = true) {
+    const secciones = document.querySelectorAll("[data-vista]");
+    secciones.forEach(seccion => { seccion.hidden = seccion.dataset.vista !== pantalla; });
+    document.querySelectorAll("[data-pantalla]").forEach(boton => {
+      if (boton.dataset.pantalla === pantalla) boton.setAttribute("aria-current", "page");
+      else boton.removeAttribute("aria-current");
+    });
+    if (pantalla === "catalogo") renderCatalogo();
+    if (pantalla === "detalle") renderDetalle();
+    if (pantalla === "moderacion") {
+      opciones(buscar("objeto"), aportes.map(item => [item.id, `${item.tipo}: ${item.titulo || item.texto} · ${item.estado}`]));
+    }
+    if (pantalla === "mensajes") renderMensajes();
+    avisar(mensaje);
+    if (enfocar) document.querySelector(`section[data-vista="${pantalla}"] h2`).focus();
+  }
+
+  buscar("alternativa").addEventListener("change", evento => {
+    const elegida = evento.target.value;
+    buscar("marco").dataset.alternativa = elegida;
+    buscar("barra").textContent = `VIAJO / ${variantes[elegida]}`;
+  });
+  document.querySelectorAll("[data-pantalla]").forEach(boton => {
+    boton.addEventListener("click", () => mostrar(boton.dataset.pantalla));
+  });
+  buscar("filtro").addEventListener("input", renderCatalogo);
+  opciones(buscar("destino-publicado"), destinos.map(destino => [destino.nombre, destino.nombre]));
+
+  buscar("perfil").addEventListener("submit", evento => {
+    evento.preventDefault();
+    perfilActivo = true;
+    avisar(`Perfil activo. Preferencia: ${buscar("tipo").value}.`);
+  });
+  buscar("publicar").addEventListener("submit", evento => {
+    evento.preventDefault();
+    if (!perfilActivo) return mostrar("perfil", "Activa tu perfil de visitante para publicar.");
+    const titulo = buscar("titulo").value.trim();
+    const texto = buscar("texto").value.trim();
+    if (!titulo || !texto) return avisar("Escribe un título y una experiencia.");
+    destinoActual = destinos.find(destino => destino.nombre === buscar("destino-publicado").value);
+    aportes.push({ id: aportes.length + 1, tipo: "Publicación", destino: destinoActual.nombre, titulo, texto, estado: "PENDIENTE" });
+    evento.target.reset();
+    mostrar("detalle", "Tu publicación ya es visible mientras espera revisión.");
+  });
+  buscar("comentario").addEventListener("submit", evento => {
+    evento.preventDefault();
+    if (!perfilActivo) return mostrar("perfil", "Activa tu perfil de visitante para comentar.");
+    const publicacion = Number(buscar("publicacion-comentada").value);
+    const texto = buscar("texto-comentario").value.trim();
+    if (!texto) return avisar("Escribe un comentario.");
+    aportes.push({ id: aportes.length + 1, tipo: "Comentario", publicacion, texto, estado: "PENDIENTE" });
+    evento.target.reset();
+    mostrar("detalle", "Comentario registrado.");
+  });
+  buscar("moderar").addEventListener("submit", evento => {
+    evento.preventDefault();
+    const aporte = aportes.find(item => item.id === Number(buscar("objeto").value));
+    const decision = buscar("decision").value;
+    if (aporte.estado === decision) return avisar("El contenido ya tiene ese estado.");
+    aporte.estado = decision;
+    avisos.unshift({ texto: `${aporte.tipo} ${decision.toLowerCase()}: ${aporte.titulo || aporte.texto}.`, leido: false });
+    mostrar("moderacion", "Decisión guardada. Consulta el aviso en Mensajes.");
+  });
+  mostrar("perfil", "", false);
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+VIAJO · Evidencia de verificación local
+Fecha de corte: 05/12/2026 (hora de Lima)
+
+Pruebas y empaquetado · extracto de Maven en el despliegue
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.771 s -- in com.example.Proyecto_Viajo.ViajoIntegracionTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.198 s -- in com.example.Proyecto_Viajo.dao.impl.MotivoRechazoDAOImplTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.074 s -- in com.example.Proyecto_Viajo.dao.impl.EstadoModeracionDAOImplTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.065 s -- in com.example.Proyecto_Viajo.dao.impl.CategoriaDestinoDAOImplTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.064 s -- in com.example.Proyecto_Viajo.dao.impl.EstadoRegistroDAOImplTest
+[INFO] Tests run: 35, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+VIAJO listo en http://127.0.0.1:8080/
+JAR en el entorno: .run/viajo.jar
+SHA-256 del JAR verificado: 5c35d4557cb7b1c3e449fb46e4feac9d84b6e09a9a68bf86e4951a95466a4445
+
+Aplicación y monitoreo
+Actuator liveness: {"status": "UP"}
+Actuator readiness: {"status": "UP"}
+Prometheus up{job="viajo"}: 1
+Reglas cargadas: ViajoSinMetricas, ViajoErroresHttp, ViajoLatenciaElevada, ViajoPoolConEspera
+
+Persistencia PostgreSQL 17.11
+DDL restaurado en base desechable: 26 tablas y 3 vistas de la aplicación.
+Ensayo pg_dump -Fc y pg_restore: dato ficticio recuperado en una segunda base.
+
+Composición de software
+Método: Maven dependency:list con includeScope=runtime y OSV querybatch.
+Fecha de consulta: 2026-12-05T09:12:47-05:00
+Código HTTP: 200
+Componentes Maven analizados: 123
+Componentes con avisos en la respuesta: 0
+Alcance: coordenadas Maven de ejecución del portal, incluidas las transitivas.
+El resultado no cubre Docker, el host, dependencias de CDN ni el demo separado.

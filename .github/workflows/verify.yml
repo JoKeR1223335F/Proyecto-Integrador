@@ -1,0 +1,47 @@
+name: Verificar y empaquetar VIAJO
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: proyecto_viajo
+          POSTGRES_USER: viajo_user
+          POSTGRES_PASSWORD: viajo_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U viajo_user -d proyecto_viajo"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Ejecutar pruebas y construir JAR
+        run: bash mvnw -B clean verify
+      - name: Publicar evidencia de pruebas
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados-pruebas
+          path: target/surefire-reports/
+      - name: Publicar JAR verificado
+        uses: actions/upload-artifact@v4
+        with:
+          name: viajo-jar
+          path: target/Proyecto-Viajo-*.jar
+          if-no-files-found: error

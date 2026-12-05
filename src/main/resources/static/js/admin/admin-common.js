@@ -13,9 +13,9 @@
 
   async function fetchJson(url, options) {
     const opciones = Object.assign({ credentials: "same-origin" }, options || {});
-    const respuesta = await fetch(url, opciones);
+    const respuesta = await window.viajoFetch(url, opciones);
 
-    if (respuesta.status === 401 || respuesta.status === 403) {
+    if (respuesta.status === 401) {
       window.location.href = "/admin/login?sesion=expirada";
       throw new Error("La sesión de administrador ya no está activa.");
     }
@@ -46,10 +46,12 @@
     if (!valor) return "—";
     const fecha = new Date(valor);
     if (Number.isNaN(fecha.getTime())) return String(valor);
+    const esFechaSinHora = /^\d{4}-\d{2}-\d{2}$/.test(valor);
     return fecha.toLocaleDateString("es-PE", {
       year: "numeric",
       month: "2-digit",
-      day: "2-digit"
+      day: "2-digit",
+      timeZone: esFechaSinHora ? "UTC" : undefined
     });
   }
 

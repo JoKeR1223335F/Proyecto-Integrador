@@ -29,9 +29,10 @@
         Mi perfil
       </a>
 
-      <a th:href="@{/logout}" class="register">
-        Cerrar sesión
-      </a>
+      <a th:href="@{/usuario/mensajes}" class="login">Mensajes</a>
+      <form th:action="@{/logout}" method="post">
+        <button type="submit" class="register">Cerrar sesión</button>
+      </form>
     </th:block>
 
     <th:block th:if="${session.administradorId != null}">
@@ -48,4 +49,5 @@
 
   </div>
 
+  <script th:src="@{/js/seguridad.js}"></script>
 </header>

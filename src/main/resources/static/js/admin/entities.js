@@ -173,7 +173,13 @@
       searchFields: ["codigo", "descripcion"],
       defaultSort: { field: "orden", dir: "asc" },
       fields: [
-        campo("codigo", "Código", "text", { required: true, max: 20, table: true, readonlyOnEdit: true, pattern: "^[a-z0-9_-]+$", help: "Solo minúsculas, números, guiones y guiones bajos." }),
+        campo("codigo", "Código", "text", {
+          required: true,
+          max: 20,
+          table: true,
+          readonlyOnEdit: true,
+          help: "Se guarda en minúsculas, sin tildes y con guiones en lugar de espacios. Ejemplo: Turismo Ecológico → turismo-ecologico."
+        }),
         campo("descripcion", "Descripción", "text", { required: true, max: 80, table: true }),
         campo("orden", "Orden", "number", { required: true, integer: true, min: 0, table: true }),
         campo("activo", "Activo", "checkbox", { table: true, defaultValue: true })
@@ -345,11 +351,18 @@
       titleField: "idVisitante",
       searchFields: ["telefono", "paisResidencia"],
       fields: [
-        Object.assign({}, relacionUsuario, { table: true }),
+        Object.assign({}, relacionUsuario, {
+          table: true,
+          defaultValue: document.body.dataset.usuarioPreseleccionado
+        }),
         Object.assign({}, relacionTipoTurismo, { table: true }),
         campo("telefono", "Teléfono", "text", { max: 20, table: true }),
         campo("paisResidencia", "País de residencia", "text", { max: 100, table: true }),
-        campo("fechaNacimiento", "Fecha de nacimiento", "date", { table: true }),
+        campo("fechaNacimiento", "Fecha de nacimiento", "date", {
+          table: true,
+          max: document.body.dataset.fechaMaximaNacimiento,
+          help: "Opcional. La fecha de nacimiento no puede ser posterior a hoy."
+        }),
         campo("creadoEn", "Creado en", "datetime", { table: true, form: false })
       ]
     },
@@ -449,10 +462,10 @@
       basePath: "/admin/comentarios",
       singular: "comentario",
       titleField: "idComentario",
-      searchFields: ["contenido"],
+      searchFields: ["contenido", "visitante.usuario.usuario"],
       fields: [
         Object.assign({}, relacionPublicacion, { table: true }),
-        Object.assign({}, relacionVisitante, { table: true, required: true }),
+        Object.assign({}, relacionVisitante, { label: "Usuario autor", table: true, required: true }),
         campo("contenido", "Contenido", "textarea", { required: true, table: true, truncate: 90 }),
         Object.assign({}, relacionEstadoModeracion, { table: true }),
         campo("creadoEn", "Creado en", "datetime", { table: true, form: false }),
@@ -488,7 +501,7 @@
       titleField: "idModeracion",
       searchFields: ["tipoObjeto", "observaciones"],
       fields: [
-        Object.assign({}, relacionAdministrador, { table: true, required: true }),
+        Object.assign({}, relacionAdministrador, { table: true, form: false }),
         Object.assign({}, relacionEstadoModeracion, { table: true }),
         Object.assign({}, relacionMotivo, { table: true }),
         campo("tipoObjeto", "Tipo de objeto", "select", { required: true, table: true, options: tiposObjeto }),

@@ -1,0 +1,42 @@
+databaseChangeLog:
+  - changeSet:
+      id: 015-01-incluir-comentarios-pendientes-en-vista-publica
+      author: proyecto_viajo
+      changes:
+        - sql:
+            sql: |
+              CREATE OR REPLACE VIEW vw_comentarios_publicados AS
+              SELECT
+                  c.id_comentario,
+                  c.id_publicacion,
+                  p.titulo AS titulo_publicacion,
+                  c.id_visitante,
+                  c.contenido,
+                  c.creado_en,
+                  c.actualizado_en,
+                  c.estado_moderacion
+              FROM comentario c
+              JOIN publicacion p ON p.id_publicacion = c.id_publicacion
+              JOIN destino d ON d.id_destino = p.id_destino
+              JOIN estado_moderacion ec ON ec.id_estado = c.estado_moderacion
+              JOIN estado_moderacion ep ON ep.id_estado = p.estado_moderacion
+              WHERE d.estado = 'PUBLICADO'
+                AND ec.nombre_estado IN ('PENDIENTE', 'APROBADO')
+                AND ep.nombre_estado IN ('PENDIENTE', 'APROBADO');
+      rollback:
+        - sql:
+            sql: |
+              CREATE OR REPLACE VIEW vw_comentarios_publicados AS
+              SELECT
+                  c.id_comentario,
+                  c.id_publicacion,
+                  p.titulo AS titulo_publicacion,
+                  c.id_visitante,
+                  c.contenido,
+                  c.creado_en,
+                  c.actualizado_en,
+                  c.estado_moderacion
+              FROM comentario c
+              JOIN publicacion p ON p.id_publicacion = c.id_publicacion
+              WHERE c.estado_moderacion = 2
+                AND p.estado_moderacion = 2;

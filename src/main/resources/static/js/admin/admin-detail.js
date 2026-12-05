@@ -152,7 +152,10 @@
   async function cargarRelacionados(registro) {
     try {
       if (entidad === "destinos") {
-        const imagenes = await UI.fetchJson("/api/destino-imagenes/destino/" + encodeURIComponent(id));
+        const [imagenes, relacionados] = await Promise.all([
+          UI.fetchJson("/api/destino-imagenes/destino/" + encodeURIComponent(id)),
+          UI.fetchJson("/api/destinos/" + encodeURIComponent(id) + "/contenido")
+        ]);
 
         contenido.appendChild(crearTabla("Imágenes del destino", imagenes, [
           { label: "ID", field: "idDestinoImagen" },
@@ -166,6 +169,16 @@
           { label: "Texto alternativo", field: "textoAlternativo" },
           { label: "Principal", render: function (fila) { return fila.esPrincipal ? "Sí" : "No"; } },
           { label: "Orden", field: "orden" }
+        ]));
+        contenido.appendChild(crearTabla("Publicaciones del destino", relacionados.publicaciones, [
+          { label: "Título", field: "titulo", link: fila => "/admin/publicaciones/formulario?id=" + fila.idPublicacion },
+          { label: "Estado", field: "estado", badge: true }
+        ]));
+        contenido.appendChild(crearTabla("Comentarios de las publicaciones", relacionados.comentarios, [
+          { label: "Publicación", field: "publicacion" },
+          { label: "Usuario autor", field: "autor" },
+          { label: "Comentario", field: "texto", link: fila => "/admin/comentarios/formulario?id=" + fila.idComentario },
+          { label: "Estado", field: "estado", badge: true }
         ]));
       }
 
