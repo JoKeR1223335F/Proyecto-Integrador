@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<!--
+  Fragmento reutilizable para las pantallas de catálogo.
+  Uso: th:replace="~{fragments/catalogo-crud :: crud('Título', 'Subtítulo')}"
+-->
+<main th:fragment="crud(titulo, subtitulo)" class="container py-5 catalogo-pagina">
+
+  <div class="catalogo-encabezado">
+    <div>
+      <h1 class="catalogo-titulo" th:text="${titulo}">Catálogo</h1>
+      <p class="text-muted mb-0" th:text="${subtitulo}">Descripción</p>
+    </div>
+    <button type="button" class="btn btn-viajo" id="btnNuevo">+ Nuevo registro</button>
+  </div>
+
+  <div id="mensaje" class="alert d-none" role="alert"></div>
+
+  <div class="catalogo-tarjeta">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr id="encabezadoTabla"></tr>
+        </thead>
+        <tbody id="cuerpoTabla">
+          <tr>
+            <td colspan="99" class="text-center py-4">Cargando...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MODAL CREAR / EDITAR -->
+  <div class="modal fade" id="modalFormulario" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="formulario" novalidate>
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitulo">Registro</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body" id="camposFormulario"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-viajo">Guardar</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script th:src="@{/js/catalogos/catalogo.js}"></script>
+
+</main>
+
+</html>

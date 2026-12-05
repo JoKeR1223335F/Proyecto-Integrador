@@ -1,0 +1,162 @@
+<aside th:fragment="sidebar(activo)" class="admin-sidebar" id="adminSidebar">
+
+  <a th:href="@{/admin}" class="admin-brand">
+    VIAJO<span>.</span>
+    <small>Gestión</small>
+  </a>
+
+  <nav class="admin-nav">
+
+    <p class="admin-nav-title">Principal</p>
+
+    <a th:href="@{/admin}" th:classappend="${activo == 'dashboard' ? 'active' : ''}">
+      <span class="admin-nav-icon">◫</span> Panel general
+    </a>
+
+    <a th:href="@{/admin/formulario-dinamico}"
+      th:classappend="${activo == 'formulario-dinamico' ? 'active' : ''}">
+      <span class="admin-nav-icon">✦</span> Formulario dinámico
+    </a>
+
+    <p class="admin-nav-title">Catálogos</p>
+
+    <a th:href="@{/admin/roles}" th:classappend="${activo == 'roles' ? 'active' : ''}">
+      <span class="admin-nav-icon">◉</span> Roles
+    </a>
+
+    <a th:href="@{/admin/roles-proceso}" th:classappend="${activo == 'roles-proceso' ? 'active' : ''}">
+      <span class="admin-nav-icon">◇</span> Roles del proceso
+    </a>
+
+    <a th:href="@{/admin/tipos-turismo}" th:classappend="${activo == 'tipos-turismo' ? 'active' : ''}">
+      <span class="admin-nav-icon">⛰</span> Tipos de turismo
+    </a>
+
+    <a th:href="@{/admin/campos-formulario}"
+      th:classappend="${activo == 'campos-formulario' ? 'active' : ''}">
+      <span class="admin-nav-icon">▤</span> Campos del formulario
+    </a>
+
+    <a th:href="@{/admin/reglas-validacion}"
+      th:classappend="${activo == 'reglas-validacion' ? 'active' : ''}">
+      <span class="admin-nav-icon">✓</span> Reglas de validación
+    </a>
+
+    <a th:href="@{/admin/estados-registro}"
+      th:classappend="${activo == 'estados-registro' ? 'active' : ''}">
+      <span class="admin-nav-icon">◎</span> Estados de registro
+    </a>
+
+    <a th:href="@{/admin/estados-moderacion}"
+      th:classappend="${activo == 'estados-moderacion' ? 'active' : ''}">
+      <span class="admin-nav-icon">◌</span> Estados de moderación
+    </a>
+
+    <a th:href="@{/admin/motivos-rechazo}"
+      th:classappend="${activo == 'motivos-rechazo' ? 'active' : ''}">
+      <span class="admin-nav-icon">⊘</span> Motivos de rechazo
+    </a>
+
+    <a th:href="@{/admin/categorias-destino}"
+      th:classappend="${activo == 'categorias-destino' ? 'active' : ''}">
+      <span class="admin-nav-icon">▦</span> Categorías de destino
+    </a>
+
+    <p class="admin-nav-title">Personas</p>
+
+    <a th:href="@{/admin/administradores}"
+      th:classappend="${activo == 'administradores' ? 'active' : ''}">
+      <span class="admin-nav-icon">⚙</span> Administradores
+    </a>
+
+    <a th:href="@{/admin/usuarios}" th:classappend="${activo == 'usuarios' ? 'active' : ''}">
+      <span class="admin-nav-icon">◍</span> Usuarios
+    </a>
+
+    <a th:href="@{/admin/visitantes}" th:classappend="${activo == 'visitantes' ? 'active' : ''}">
+      <span class="admin-nav-icon">☺</span> Visitantes
+    </a>
+
+    <a th:href="@{/admin/preferencias-visitante}"
+      th:classappend="${activo == 'preferencias-visitante' ? 'active' : ''}">
+      <span class="admin-nav-icon">♡</span> Preferencias
+    </a>
+
+    <p class="admin-nav-title">Viajes</p>
+
+    <a th:href="@{/admin/destinos}" th:classappend="${activo == 'destinos' ? 'active' : ''}">
+      <span class="admin-nav-icon">⌖</span> Destinos
+    </a>
+
+    <a th:href="@{/admin/destino-imagenes}"
+      th:classappend="${activo == 'destino-imagenes' ? 'active' : ''}">
+      <span class="admin-nav-icon">▧</span> Imágenes de destinos
+    </a>
+
+    <a th:href="@{/admin/solicitudes-operacion}"
+      th:classappend="${activo == 'solicitudes-operacion' ? 'active' : ''}">
+      <span class="admin-nav-icon">⇄</span> Solicitudes de operación
+    </a>
+
+    <p class="admin-nav-title">Contenido</p>
+
+    <a th:href="@{/admin/publicaciones}"
+      th:classappend="${activo == 'publicaciones' ? 'active' : ''}">
+      <span class="admin-nav-icon">✎</span> Publicaciones
+    </a>
+
+    <a th:href="@{/admin/comentarios}"
+      th:classappend="${activo == 'comentarios' ? 'active' : ''}">
+      <span class="admin-nav-icon">☰</span> Comentarios
+    </a>
+
+    <a th:href="@{/admin/reportes-comentarios}"
+      th:classappend="${activo == 'reportes-comentarios' ? 'active' : ''}">
+      <span class="admin-nav-icon">⚑</span> Reportes
+    </a>
+
+    <a th:href="@{/admin/moderaciones}"
+      th:classappend="${activo == 'moderaciones' ? 'active' : ''}">
+      <span class="admin-nav-icon">⚖</span> Moderaciones
+    </a>
+
+    <a th:href="@{/admin/notificaciones}"
+      th:classappend="${activo == 'notificaciones' ? 'active' : ''}">
+      <span class="admin-nav-icon">✉</span> Notificaciones
+    </a>
+
+    <p class="admin-nav-title">Procesos</p>
+
+    <a th:href="@{/admin/solicitudes-registro}"
+      th:classappend="${activo == 'solicitudes-registro' ? 'active' : ''}">
+      <span class="admin-nav-icon">▣</span> Solicitudes de registro
+    </a>
+
+    <a th:href="@{/admin/errores-validacion}"
+      th:classappend="${activo == 'errores-validacion' ? 'active' : ''}">
+      <span class="admin-nav-icon">!</span> Errores de validación
+    </a>
+
+    <a th:href="@{/admin/confirmaciones-registro}"
+      th:classappend="${activo == 'confirmaciones-registro' ? 'active' : ''}">
+      <span class="admin-nav-icon">✓</span> Confirmaciones
+    </a>
+
+    <a th:href="@{/admin/incidentes-tecnicos}"
+      th:classappend="${activo == 'incidentes-tecnicos' ? 'active' : ''}">
+      <span class="admin-nav-icon">⚡</span> Incidentes técnicos
+    </a>
+
+    <a th:href="@{/admin/bitacora-procesos}"
+      th:classappend="${activo == 'bitacora-procesos' ? 'active' : ''}">
+      <span class="admin-nav-icon">≡</span> Bitácora de procesos
+    </a>
+
+  </nav>
+
+  <div class="admin-sidebar-footer">
+    <a th:href="@{/}">← Volver al sitio público</a>
+    <div class="mt-2">VIAJO · Gestión empresarial</div>
+  </div>
+
+</aside>

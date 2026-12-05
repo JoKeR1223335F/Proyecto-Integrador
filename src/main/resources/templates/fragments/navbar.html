@@ -1,0 +1,51 @@
+<header th:fragment="navbar" class="navbar">
+
+  <a th:href="@{/}" class="logo">
+    VIAJO<span>.</span>
+  </a>
+
+  <nav>
+    <a th:href="@{/}">Inicio</a>
+    <a th:href="@{/destinos}">Destinos</a>
+    <a th:href="@{/publicaciones}">Publicaciones</a>
+    <a th:href="@{/nosotros}">Nosotros</a>
+    <a th:if="${session.administradorId != null}" th:href="@{/admin}">Gestión</a>
+  </nav>
+
+  <div class="nav-actions">
+
+    <th:block th:if="${session.usuarioId == null and session.administradorId == null}">
+      <a th:href="@{/login}" class="login">
+        Iniciar sesión
+      </a>
+
+      <a th:href="@{/registro}" class="register">
+        Registrarse
+      </a>
+    </th:block>
+
+    <th:block th:if="${session.usuarioId != null}">
+      <a th:href="@{/usuario}" class="login">
+        Mi perfil
+      </a>
+
+      <a th:href="@{/logout}" class="register">
+        Cerrar sesión
+      </a>
+    </th:block>
+
+    <th:block th:if="${session.administradorId != null}">
+      <a th:href="@{/admin}" class="login">
+        Panel de gestión
+      </a>
+
+      <form th:action="@{/admin/logout}" method="post">
+        <button type="submit" class="register">
+          Cerrar sesión
+        </button>
+      </form>
+    </th:block>
+
+  </div>
+
+</header>

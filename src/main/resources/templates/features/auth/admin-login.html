@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/admin/head :: head('Acceso administrativo · VIAJO')}"></head>
+
+<body class="admin-body admin-login-page">
+
+  <main class="admin-login-card">
+
+    <div class="admin-login-brand">
+      VIAJO<span>.</span>
+    </div>
+
+    <span class="admin-login-tag">ÁREA RESTRINGIDA</span>
+
+    <h1>Acceso administrativo</h1>
+
+    <p class="admin-login-text">
+      Ingresa con tu cuenta de administrador para gestionar
+      catálogos, destinos y el proceso de registro.
+    </p>
+
+    <div th:if="${error}" class="alert alert-danger py-2" th:text="${error}"></div>
+
+    <div th:if="${param.logout != null}" class="alert alert-success py-2">
+      Sesión cerrada correctamente.
+    </div>
+
+    <div th:if="${param.sesion != null}" class="alert alert-warning py-2">
+      Tu sesión de administrador expiró. Ingresa nuevamente.
+    </div>
+
+    <form th:action="@{/admin/login}" method="post" class="admin-login-form">
+
+      <div class="mb-3">
+        <label for="correo" class="form-label">Correo electrónico</label>
+        <input type="email" id="correo" name="correo" class="form-control"
+          th:value="${correo}" placeholder="admin@viajo.com" autocomplete="username" required>
+      </div>
+
+      <div class="mb-4">
+        <label for="contrasena" class="form-label">Contraseña</label>
+        <input type="password" id="contrasena" name="contrasena" class="form-control"
+          placeholder="Ingresa tu contraseña" autocomplete="current-password" required>
+      </div>
+
+      <button type="submit" class="btn btn-viajo w-100">
+        Ingresar al panel
+      </button>
+
+    </form>
+
+    <div class="admin-login-footer">
+      <a th:href="@{/}">← Volver al sitio público</a>
+    </div>
+
+  </main>
+
+</body>
+
+</html>

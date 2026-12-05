@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/admin/head :: head('Detalle de la solicitud · Panel VIAJO')}"></head>
+
+<body class="admin-body" data-admin-entity="solicitudes-registro">
+
+  <div class="admin-shell">
+
+    <aside th:replace="~{fragments/admin/sidebar :: sidebar('solicitudes-registro')}"></aside>
+
+    <div class="admin-main">
+
+      <header th:replace="~{fragments/admin/topbar :: topbar('Detalle de la solicitud', 'Datos enviados, errores, confirmaciones, incidentes y bitácora asociada.')}"></header>
+
+      <main th:replace="~{fragments/admin/detalle :: detalle}"></main>
+
+      <footer th:replace="~{fragments/admin/footer :: footer}"></footer>
+
+    </div>
+
+  </div>
+
+  <script th:src="@{/js/admin/admin-common.js}"></script>
+  <script th:src="@{/js/admin/entities.js}"></script>
+  <script th:src="@{/js/admin/admin-detail.js}"></script>
+  <script th:src="@{/js/admin/admin-layout.js}"></script>
+
+</body>
+
+</html>

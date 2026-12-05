@@ -1,0 +1,34 @@
+databaseChangeLog:
+  # ============================================================
+  # Administrador inicial para el panel de gestión
+  # Credenciales: admin@viajo.com / Admin1234
+  # ============================================================
+  - changeSet:
+      id: 010-02-administrador-inicial
+      author: proyecto_viajo
+      comment: "Administrador inicial para acceder al panel de gestión"
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO administrador (
+                id_rol,
+                usuario,
+                correo,
+                contrasena_hash,
+                nombre_completo,
+                estado,
+                intentos_fallidos
+              ) VALUES (
+                1,
+                'admin',
+                'admin@viajo.com',
+                '$2a$10$q1HH6TsAHNtx8dI2vEMRKOcJS0STnwDy7R4lbnRKoW1hv/DD7LhFK',
+                'Administrador VIAJO',
+                'ACTIVO',
+                0
+              )
+              ON CONFLICT DO NOTHING;
+      rollback:
+        - delete:
+            tableName: administrador
+            where: correo = 'admin@viajo.com'

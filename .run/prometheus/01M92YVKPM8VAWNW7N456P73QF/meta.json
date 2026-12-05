@@ -1,0 +1,18 @@
+{
+	"ulid": "01M92YVKPM8VAWNW7N456P73QF",
+	"minTime": 1796458727609,
+	"maxTime": 1796464800000,
+	"stats": {
+		"numSamples": 215117,
+		"numFloatSamples": 215117,
+		"numSeries": 2821,
+		"numChunks": 3610
+	},
+	"compaction": {
+		"level": 1,
+		"sources": [
+			"01M92YVKPM8VAWNW7N456P73QF"
+		]
+	},
+	"version": 1
+}

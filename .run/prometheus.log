@@ -1,0 +1,29 @@
+time=2026-12-05T03:18:33.398-05:00 level=INFO source=main.go:1793 msg="updated GOGC" old=100 new=75
+time=2026-12-05T03:18:33.398-05:00 level=INFO source=main.go:830 msg="Leaving GOMAXPROCS=12: CPU quota undefined" component=automaxprocs
+time=2026-12-05T03:18:33.399-05:00 level=INFO source=memlimit.go:177 msg="GOMEMLIMIT is updated" component=automemlimit package=github.com/KimMachineGun/automemlimit/memlimit GOMEMLIMIT=29479182336 previous=9223372036854775807
+time=2026-12-05T03:18:33.399-05:00 level=INFO source=main.go:939 msg="Starting Prometheus Server" mode=server version="(version=3.16.0, branch=HEAD, revision=e2e28adeee2c5883d000fc82aca6008cfbf7e96d)"
+time=2026-12-05T03:18:33.399-05:00 level=INFO source=main.go:944 msg="operational information" build_context="(go=go1.27.3, platform=linux/amd64, user=root@880187fc0808, date=20261105-15:13:16, tags=netgo,builtinassets)" host_details="(Linux 7.3.4-arch1-2 #1 SMP PREEMPT_DYNAMIC Thu, 12 Nov 2026 20:11:37 +0000 x86_64 ELALFA (none))" fd_limits="(soft=524288, hard=524288)" vm_limits="(soft=unlimited, hard=unlimited)"
+time=2026-12-05T03:18:33.445-05:00 level=INFO source=web.go:731 msg="Start listening for connections" component=web address=127.0.0.1:9090
+time=2026-12-05T03:18:33.445-05:00 level=INFO source=main.go:1521 msg="Starting TSDB ..."
+time=2026-12-05T03:18:33.446-05:00 level=INFO source=tls_config.go:395 msg="Listening on" component=web address=127.0.0.1:9090
+time=2026-12-05T03:18:33.446-05:00 level=INFO source=tls_config.go:398 msg="TLS is disabled." component=web http2=false address=127.0.0.1:9090
+time=2026-12-05T03:18:33.447-05:00 level=INFO source=head.go:762 msg="Replaying on-disk memory mappable chunks if any" component=tsdb
+time=2026-12-05T03:18:33.447-05:00 level=INFO source=head.go:847 msg="On-disk memory mappable chunks replay completed" component=tsdb duration=1.3µs
+time=2026-12-05T03:18:33.447-05:00 level=INFO source=head.go:855 msg="Replaying WAL, this may take a while" component=tsdb
+time=2026-12-05T03:18:33.447-05:00 level=INFO source=head.go:950 msg="WAL segment loaded" component=tsdb segment=0 maxSegment=0 duration=170.089µs
+time=2026-12-05T03:18:33.447-05:00 level=INFO source=head.go:987 msg="WAL replay completed" component=tsdb checkpoint_replay_duration=11.23µs wal_replay_duration=192.519µs wbl_replay_duration=160ns chunk_snapshot_load_duration=0s mmap_chunk_replay_duration=1.3µs total_replay_duration=221.049µs
+time=2026-12-05T03:18:33.448-05:00 level=INFO source=main.go:1542 msg="filesystem information" fs_type=EXT4_SUPER_MAGIC
+time=2026-12-05T03:18:33.448-05:00 level=INFO source=main.go:1545 msg="TSDB started"
+time=2026-12-05T03:18:33.448-05:00 level=INFO source=main.go:1744 msg="Loading configuration file" filename=monitoring/prometheus.yml
+time=2026-12-05T03:18:33.449-05:00 level=INFO source=main.go:1148 msg="TSDB retention updated" duration=1w size=0B percentage=0
+time=2026-12-05T03:18:33.538-05:00 level=INFO source=main.go:1786 msg="Completed loading of configuration file" db_storage=21.7µs remote_storage=1.8µs web_handler=350ns query_engine=1.38µs scrape=88.314634ms scrape_sd=20.99µs notify=1.43µs notify_sd=640ns rules=413.608µs tracing=4.05µs filename=monitoring/prometheus.yml totalDuration=89.10545ms
+time=2026-12-05T03:18:33.538-05:00 level=INFO source=main.go:1506 msg="Server is ready to receive web requests."
+time=2026-12-05T03:18:33.538-05:00 level=INFO source=manager.go:235 msg="Starting rule manager..." component="rule manager"
+time=2026-12-05T06:19:02.612-05:00 level=INFO source=compact.go:689 msg="write block started" component=tsdb mint=1796458727609 maxt=1796464800000 ulid=01M92YVKPM8VAWNW7N456P73QF
+time=2026-12-05T06:19:02.659-05:00 level=INFO source=compact.go:729 msg="write block completed" component=tsdb mint=1796458727609 maxt=1796464800000 ulid=01M92YVKPM8VAWNW7N456P73QF duration=46.699268ms ooo=false
+time=2026-12-05T06:19:02.659-05:00 level=INFO source=head.go:1802 msg="Head GC started" component=tsdb caller=truncateMemory
+time=2026-12-05T06:19:02.662-05:00 level=INFO source=head.go:1806 msg="Head GC completed" component=tsdb caller=truncateMemory duration=3.298939ms
+time=2026-12-05T08:00:17.613-05:00 level=INFO source=compact.go:689 msg="write block started" component=tsdb mint=1796464802609 maxt=1796472000000 ulid=01M934N0ADQKXBZ0AKYSGNJQD7
+time=2026-12-05T08:00:17.649-05:00 level=INFO source=compact.go:729 msg="write block completed" component=tsdb mint=1796464802609 maxt=1796472000000 ulid=01M934N0ADQKXBZ0AKYSGNJQD7 duration=35.563932ms ooo=false
+time=2026-12-05T08:00:17.649-05:00 level=INFO source=head.go:1802 msg="Head GC started" component=tsdb caller=truncateMemory
+time=2026-12-05T08:00:17.650-05:00 level=INFO source=head.go:1806 msg="Head GC completed" component=tsdb caller=truncateMemory duration=866.356µs

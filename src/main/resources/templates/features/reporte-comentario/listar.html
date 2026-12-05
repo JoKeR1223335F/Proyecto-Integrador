@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/admin/head :: head('Reportes de comentarios · Panel VIAJO')}"></head>
+
+<body class="admin-body" data-admin-entity="reportes-comentarios">
+
+  <div class="admin-shell">
+
+    <aside th:replace="~{fragments/admin/sidebar :: sidebar('reportes-comentarios')}"></aside>
+
+    <div class="admin-main">
+
+      <header th:replace="~{fragments/admin/topbar :: topbar('Reportes de comentarios', 'Reportes presentados por contenido inapropiado.')}"></header>
+
+      <main th:replace="~{fragments/admin/listado :: listado}"></main>
+
+      <footer th:replace="~{fragments/admin/footer :: footer}"></footer>
+
+    </div>
+
+  </div>
+
+  <script th:src="@{/js/admin/admin-common.js}"></script>
+  <script th:src="@{/js/admin/entities.js}"></script>
+  <script th:src="@{/js/admin/admin-list.js}"></script>
+  <script th:src="@{/js/admin/admin-layout.js}"></script>
+
+</body>
+
+</html>

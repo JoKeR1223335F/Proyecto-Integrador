@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/admin/head :: head('Tipos de turismo · Panel VIAJO')}"></head>
+
+<body class="admin-body" data-admin-entity="tipos-turismo">
+
+  <div class="admin-shell">
+
+    <aside th:replace="~{fragments/admin/sidebar :: sidebar('tipos-turismo')}"></aside>
+
+    <div class="admin-main">
+
+      <header th:replace="~{fragments/admin/topbar :: topbar('Tipos de turismo', 'Clasifica las preferencias de los visitantes y los destinos.')}"></header>
+
+      <main th:replace="~{fragments/admin/formulario :: formulario}"></main>
+
+      <footer th:replace="~{fragments/admin/footer :: footer}"></footer>
+
+    </div>
+
+  </div>
+
+  <script th:src="@{/js/admin/admin-common.js}"></script>
+  <script th:src="@{/js/admin/entities.js}"></script>
+  <script th:src="@{/js/admin/admin-form.js}"></script>
+  <script th:src="@{/js/admin/admin-layout.js}"></script>
+
+</body>
+
+</html>

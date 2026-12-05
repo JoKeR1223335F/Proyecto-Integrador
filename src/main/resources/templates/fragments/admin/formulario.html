@@ -1,0 +1,33 @@
+<main th:fragment="formulario" class="admin-content">
+
+  <div id="adminAlerta" class="alert admin-alert d-none" role="alert"></div>
+
+  <section class="admin-card admin-form-card">
+
+    <div class="admin-card-header">
+      <div>
+        <h3 id="adminFormTitulo">Registro</h3>
+        <p id="adminFormSubtitulo">Completa la información solicitada.</p>
+      </div>
+    </div>
+
+    <form id="adminForm" class="admin-form" novalidate>
+
+      <div id="adminFormNota" class="admin-form-note d-none"></div>
+
+      <div id="adminFormFields" class="admin-form-grid">
+        <div class="admin-empty">
+          <p>Cargando formulario...</p>
+        </div>
+      </div>
+
+      <div class="admin-form-actions">
+        <a id="adminCancelar" class="btn btn-outline-secondary" href="#">Cancelar</a>
+        <button type="submit" id="adminGuardar" class="btn btn-viajo">Guardar</button>
+      </div>
+
+    </form>
+
+  </section>
+
+</main>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/admin/head :: head('Formulario dinámico · VIAJO')}"></head>
+
+<body class="admin-body" data-admin-page="formulario-dinamico">
+
+  <div class="admin-shell">
+
+    <aside th:replace="~{fragments/admin/sidebar :: sidebar('formulario-dinamico')}"></aside>
+
+    <div class="admin-main">
+
+      <header th:replace="~{fragments/admin/topbar :: topbar('Formulario dinámico', 'Formulario de registro generado a partir de los campos y reglas almacenados en la base de datos.')}"></header>
+
+      <main class="admin-content">
+
+        <div id="adminAlerta" class="alert admin-alert d-none" role="alert"></div>
+
+        <div class="admin-dynamic-intro mb-4">
+          <div class="admin-dynamic-intro-icon">✦</div>
+          <div>
+            <h3>Formulario generado desde la base de datos</h3>
+            <p>
+              Cada campo de la tabla <strong>campo_formulario</strong> se convierte en un control del formulario.
+              Las validaciones se toman de <strong>regla_validacion</strong> y se aplican en el navegador antes de
+              enviar la solicitud. Al guardar se crea un registro real en <strong>solicitud_registro</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+
+          <div class="col-lg-8">
+
+            <section class="admin-card" id="formularioTarjeta">
+
+              <div class="admin-card-header">
+                <div>
+                  <h3>Solicitud de registro</h3>
+                  <p>Completa los datos personales para iniciar el proceso de registro.</p>
+                </div>
+                <span class="admin-badge admin-badge-info" id="formularioCantidad">Cargando...</span>
+              </div>
+
+              <form id="formularioDinamico" class="admin-form" novalidate>
+
+                <div id="formularioNota" class="admin-form-note">
+                  Los campos con <span class="required">*</span> son obligatorios. Las reglas se cargan desde la
+                  configuración del sistema.
+                </div>
+
+                <div id="formularioCampos" class="admin-form-grid">
+                  <div class="admin-empty">
+                    <p>Cargando campos del formulario...</p>
+                  </div>
+                </div>
+
+                <details class="mt-4" id="formularioDetalle" hidden>
+                  <summary class="text-muted small" style="cursor: pointer;">Ver datos que se enviarán</summary>
+                  <pre class="admin-json-view mt-3" id="formularioPreview">{}</pre>
+                </details>
+
+                <div class="admin-form-actions">
+                  <a th:href="@{/admin/solicitudes-registro}" class="btn btn-outline-secondary">Ver solicitudes</a>
+                  <button type="submit" id="formularioEnviar" class="btn btn-viajo" disabled>
+                    Enviar solicitud
+                  </button>
+                </div>
+
+              </form>
+
+              <div id="formularioExito" class="admin-card-body d-none">
+                <div class="admin-success-box">
+                  <h3>¡Solicitud registrada!</h3>
+                  <p id="formularioExitoTexto">
+                    La solicitud se guardó correctamente en el sistema.
+                  </p>
+                  <div class="d-flex gap-2 flex-wrap">
+                    <a id="formularioExitoEnlace" class="btn btn-viajo btn-sm" href="#">Ver detalle</a>
+                    <a class="btn btn-viajo-outline btn-sm" th:href="@{/admin/formulario-dinamico}">
+                      Registrar otra solicitud
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+            </section>
+
+          </div>
+
+          <div class="col-lg-4">
+
+            <section class="admin-card">
+
+              <div class="admin-card-header">
+                <div>
+                  <h3>Reglas de validación</h3>
+                  <p>Configuración activa del formulario.</p>
+                </div>
+              </div>
+
+              <div class="admin-card-body">
+                <div id="formularioReglas">
+                  <p class="text-muted small mb-0">Cargando reglas...</p>
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                  <a th:href="@{/admin/campos-formulario}" class="btn btn-viajo-outline btn-sm">
+                    Administrar campos
+                  </a>
+                  <a th:href="@{/admin/reglas-validacion}" class="btn btn-viajo-outline btn-sm">
+                    Administrar reglas
+                  </a>
+                </div>
+              </div>
+
+            </section>
+
+          </div>
+
+        </div>
+
+      </main>
+
+      <footer th:replace="~{fragments/admin/footer :: footer}"></footer>
+
+    </div>
+
+  </div>
+
+  <script th:src="@{/js/admin/admin-common.js}"></script>
+  <script th:src="@{/js/admin/admin-formulario-dinamico.js}"></script>
+  <script th:src="@{/js/admin/admin-layout.js}"></script>
+
+</body>
+
+</html>
