@@ -29,9 +29,9 @@ spring:
       max-request-size: 6MB
 
 cloudinary:
-  cloud-name: ${CLOUDINARY_CLOUD_NAME:}
-  api-key: ${CLOUDINARY_API_KEY:}
-  api-secret: ${CLOUDINARY_API_SECRET:}
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:u0qd2gbn}
+  api-key: ${CLOUDINARY_API_KEY:212588199986968}
+  api-secret: ${CLOUDINARY_API_SECRET:WxceMVbAxsN01b2hQRw5CFw4fp8}
 
 server:
   address: ${VIAJO_BIND_ADDRESS:127.0.0.1}

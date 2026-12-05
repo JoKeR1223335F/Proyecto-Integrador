@@ -354,3 +354,10 @@ No ejecutes `docker compose down -v` si deseas conservar tus datos, porque la op
 8. Probar los endpoints en Postman.
 
 Nota importante: esta guía está adaptada a tu configuración actual de PostgreSQL. Si tu proyecto todavía conserva la configuración anterior de MySQL, tendrás que cambiar el controlador, las dependencias y la URL de conexión para utilizar PostgreSQL correctamente.
+
+
+
+ADMIN:
+admin@viajo.com
+password:
+-wlMg9St36Vi5OWSB1TTOQgH6Kle5J4xssCKAkBrcpE
